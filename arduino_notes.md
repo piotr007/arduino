@@ -1,0 +1,180 @@
+
+
+
+
+W drodze do realizacji projektu automatyzacji slidera do socus bracketingu potrzebuje
+przygotować cześciowe elementy do testów.
+
+1. W pierwszej kolejności chciałbym przygotować testową obsługę:
+
+Modułu z nadajnikiem i odbiornikiem podczerwieni - 940nm + 38kHz - STEMMA JST PH 2mm - Adafruit 5990 
+
+Przygotuj proszę przykładowy kod Arduino wyzwalacza migawki aparatu sony a6000.
+
+W pliku [new_ideas.md](new_ideas.md) znajdują notatki z zbierania informacji o tym jak wyzwalać migawkę w aparacie Sony a6000 za pomocą podczerwieni.
+
+Możesz je wykorzystać bo temat wydaje sie dobrze rozpoznany.
+
+Projek powstaje aby zweryfikować fizycznie działąnie tych założeń m.in ilości wywołań do zwolnienia migawki.
+
+2. Drugim elementem będzie Silnik krokowy z przekładnią 28BYJ-48 5V/ 0.1A/ 0,03Nm ze sterownikiem ULN2003 
+
+Tutaj również potrzebuję symulacji np. pełnego obrotu silnika.
+
+Przydatne będą komentarze w kodzie wyjaśniające działanie poszczególnych fragmentów kodu.
+
+
+3. Trzeci element to nowy model arduino z modułem WIFI. Zastanawiam się czy można byłoby zaprogramować prostą stronę aby móc sterować działniem takiego silnika krokowego.
+Przeczytałem że na ESP jest chyba taka możliwośc aby połączyć się przez telefon a ESP i np wpisując pewne wartości uruchomić jakąś sekwencję ruchu silnika krokowego. Zastanawiam się czy arduino ma równiez atką możliwość. Arduino w tym projekcie będzie lepsze ze względówn na 5V zaislanie czujnika IR.
+
+Przygotuj na podstawie tego zestawienia plan nowego projektu automatycznego slaidera zatępującego focus braketing wbudowany. Przykłądowe kody umieśc w noych katalogach odpowiednio dla czujnika IR i dla silnika krokowego.
+
+
+
+
+W toku prac na sliderem niejako równolegle musimy przygotować konstrukcje nośne pod nasze elementy. Chciałbym żebyśmy stworzyli:
+1. pionowe, testowe łoże silnika krokowego - widzę że zawier on dość dobrą dokumentację która powinna nam pozwolić na budowę. Wrzuciłem dwa pliki z dokumentacją graficzną, ale pewnie łatwiej będzie ci pozyskać wymiary z dokumentacji.
+   dodatkowo będziemy potrzebować mocowania pod sterownik ULN2003 jako dodatkowy element.
+2.  mocowania czujnika IR który wybraliśmy - Adafruit 5990
+3. mocowania arca swiss - tutaj chodzi o wsuwany element z boku prowadnicy która w wybranym rozwiązaniu zachowyje w pełni ten standard. Chciałbym tu stworzyć taki testowy element. Chodzi nam o stworzenie testowych elementów które posłużą nam do zbudowania całęgo urządzenia.
+   Stworzyliśmy kilka projetów korzystając z pythonowego cadquery. Katalog znajduje się powyżej tego projektu /cadquery_models. Myślę że to narzędzie może okazać się dobre do tego celu. Chodzi mi docelowo o stworzenie trzech takich elemetów STL.
+
+Stwórzmy oddzielny katalog na modele konstrukcyjne.
+Myślę że do każdego elementu dobrze będzie stworzyć plik readme.md lub plik planu aby spisywać i modyfikować założenia do tcy poszczególnych elementów.
+
+ - -  
+
+
+Nie mamy zweryfikowanych wymiarów, ale je możemy dopracować później. Myślę że może udać się rozmieścić wszystkie elementy z jednej strony. tylko silnik będzie wstawał a nadajnik IR będzie z boku prowadnicy więc nie będa wchodzić w kadr.
+Umiejscowienie wszystkich elementów w jednym miejscu pozwili na eliminacje połączeń sygnałowych wrażliwych w terenie. Płytka adruino mogłaby być zainstalowan od spodu slidera. MOże być na płtce dokręconej do bazy która zawiera mocowanie wsuwane arca swiss i mocowanie ślinika połączonego sprzęgłem z wałem prowadnicy. Rączkę pokrętła wału w tym celu zdemontujemy. Od spodu z boku slidera będzie umieszczony nadajnik IR. Musi on być skierowany w kierunku czujnika aparatu. Nadajnik IR jest umiejscowiony z boku płytki nie na jej powierzchi z tego co widzę więc powierzchnia płyki musi być skierowana w stronę aparatu. Kontroler silnika możemy umieścić pod spodem bazy do której na dystansach przykręcimy płytke arduino. Całość powinna się zamknąć a przewody powinny być poprowadzone gdzieœ we wnętrzu konstrukcji aby zminimalizować ryzyo uszkodzenia. Wymiarowanie elementów pozostawiamy jak przyjąłeś. Skorygujemy model po dokładnych pomiarach i próbnych wydrukach.
+
+
+
+Fajne, ale potrzebne jest wykonanie otworów z zagłębieniem pod s©uby montażowe elektroniki.
+
+Czujnik IR jest teraz skierowany odbiornikiem IRin zlokalizowanym na środku płytki w stronę aparatu. Z tego co widzę to element nadawczy jest z boku płytki - IR out. Więc ten element musimy obrócić nadajnikiem w stronę aparatu, ale sam pomysł jest świetny.
+
+Możesz jeszcze przygotować przykład programowania wywołania sekwencji przez stronę www? Wyobrażam sobie że będzie można określić ilość zdjęć czyli ilość kroków oraz długość kroku w obrotach wału silnika krokowego co przekłąda się 1:1 na obroty śruby prowadnicy. Mżna by to wyskalować w mm znająć odległość przesuwu per obrót wału.
+
+
+Do obudowy elektronik dobrze byłoby upchnąc jeszcze modł zasilania bo nie chcemy zasilać silnika z arduino. Nalazłem LAOMAO DC-DC 12 V do 3,3 V 5 V 12 V Multi-Wyjście Breadboard Zasilacz Adapter Power Supply moduł kompatybilny z Arduino (3 sztuki) na Amazon, ale może wybierzemy coś innego. To jest w prawdzie nieduże i ma otwór mocujący co po ustabilizowaniu ogranicznikami przesuwu może wystarczyć do pewnego montażu. Może adruino pozostanie na dole a na ścinach bocznych zmieścimy regulator i stabilizator napięcia?
+
+SBC-Buck02 (31×46×19 mm, 4 otwory w narożnikach, zacisk śrubowy) to dobry wybór. Zanim spytam o rozmieszczenie, sprawdzam długość prowadnicy, bo od niej zależy miejsce na zacisk statywu.
+
+
+Tuleje otwory montażowe regulatora najechały na ścianę. Trzena to poprawić Nie możemy tej przetwornicy przykręcić do ścinay bez sanek przekręcając ją o 90 stopni względem bieżącego położenia w tej części gdzie teraz jest? Tylko obróćmy podwójnym otworem montażowym do wnętrza obudowy bo tam są przykręcane złącza. Przewody przykręcę wcześniej więc z monatażem nie będzie chyba problemu. W obecnym stanie znów trafiliśmy przewoadmi w ścianę. Przecież zmieści się nad arduino nie mam racji? Wyprowadzenia przewodów sygnałowych arduino powinny się spokojnie zmieścić. Spróbujmy proszę.
+
+
+ - - -
+
+Po pierwszym wydruku.
+
+
+Po zakupie slidera okazało się, że mocowanie arca swiss jest umiejscowione w taki sposób, że 
+
+obudowa elektroniki znajdowałaby się w obecnym rozlokowaniu elementów na górze.
+
+Ta pozycja ta jest jednak bardzo korzystna z uwagi na przesuw slidera.
+
+Profil slidera to jaskółcze wcięcie pod którym znajduje się 9,1mm profil.
+Szerokość profilu to 38mm. Wysokość profilu wraz z wcięciem arca swiss to 14mm.
+Wcięcie jaskółcze znajduje się od strony mocowania apratu na nieruchomym nosidle aparatu i przemieszcza się razem z górą slidera. Od spodu jest przykręcone porstpadłościenne mocowanie do statywu o szerokości równej sliderowi to jest 38mm.
+
+Oznacza to, że nie koliduje to z pełnym zakresem działania slidera.
+
+Duże pudło elektroniki jednak mogło by być w polu widzenia obiektywu.
+
+Mocowanie jest bardzo solidne i pomyślałem, że możemy je przenieść za silnik czy po drugiej stronie mocowania arca swiss po przeciwnej stronie co teraz.
+
+Mamy tu jednak nadajnik IR który moglibyśmy trochę zabudować lub przemieścić.
+
+Druk wykonałem na nozzle 1.0mm więc wydruk nie jest zbyt precyzyjny. Nie da się go całkiem osadzić na całym mocowaniu. Do jakiegoś 1 cm da się przy użyci wsunąć więc nie wymaga bardzo dużej korekty.
+
+Wał ma 4mm. Przechodzi przez łożysko które wypełnia 9mm otwór oddalony od krawędzi przeciwnej do jaskółczego ogona o 0,5mm (od brzegu profilu).
+
+Mocowanie ślinika jest więc za wysoko - nie osiowo względem wału nawet uwzględniając mocowanie z tolerancją jaką bardzo słusznie zastosowałeś.
+
+- -  - 
+
+Mocowanie bazy napędu do arca swiss wyszło idealnie i możemy je utrwalić w planie aby można je było przenosić lub użyć w inny projekcie.
+
+Co do umiejscowiena elektroniki to mam ochotę spróbowac jeszcze innego wartiantu.
+
+Skoro aparat jest obiektywem skierowany w stonę naszej konstrukcji to jej długość staje się problemem.
+
+Pomyślałem, aby umieścić elektronikę na powierzchni prowadnicy tam gdzie mamy mocowanie. Można je wydłużyć a wszystkie elementy postarać się umieścić jak najbardziej płasko, aby nie wchodziły w pole widzenia obiektywu.
+
+Wysokość od powierzchni do podstawy apratu to 23mm. Jak ustaliliśmy stopa apratu jest zintegrowana z profilem więc na górze mamy całą powierzchnię do dyspozycji. Rozmieszczenie elemtów wzdłuż profilu na płasko na całej długości nie zaszkodzi polu widzenia.
+Przmieszcza się stopka połączona z wałem stożkowym od spodu.
+
+Konstrukcja taka byłaby też bardziej zwarta i wygodniejsza chyba do mocowania czujnika IR.
+
+Możesz przeanalizować taki układ i sprawdzić czy dali byśmy radę?
+
+Przygotuj proszę taki obrazek wariantu jak ostatnio. Tamtych poprzednich nie usuwaj.
+
+Ilustrację przygotuj go proszę z opisami w całości w języku angielskim.
+
+W moim pomyśle istotne jest to żeby nie pójść za daleko na wysokość a bardziej wszerz a jednocześnie aby konstrukcja była możliwie zwarta.
+
+Co do wydruku i przymiarów to mam uwagę, że płytka pod regulator silnika znalzała się przy samym silniku i trudno byłoby ją zamocować.
+
+Samo mocowanie silnika pod względem osiowości wału silnika względem wału slidera wydaje się badzo dobre. Sprzęgło elastyczne ma 25mm długości a ściana mocowania silnika skraca długość wału możliwą do przymocowania sprzęgła. Powinno wsytaczyc ale trzeba to uwzględnić przy wymierowaniu. Później zainstaluję sprzęgło więc będę mógł to w pełni zweryfikować.
+
+Nie musimy usuwac poprzednich modeli STL bo są wersjonowane po dacie.
+
+
+
+
+
+Drobna uwaga to taka, że wyprowadzenia przewodów przetwornicy napięcia są od strony podwójnego mocowania i przydałoby się więcej miejsca bo przewody są przykręcane i może to być wiązka kilku przewodów.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+matplotlib
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mocowanie silnika a dokładnie arca swiss jest niejako na odwrót. Gdyby przymocować obudowę elektroniki to 
+
+
+
+
+
+
+
+
+

@@ -27,14 +27,15 @@ Aparat, prowadnica i napęd przesuwają się razem. Nieruchome są tylko płytka
 
 | Skrypt | STL | Opis | Orientacja druku |
 |---|---|---|---|
-| `baza_napedu.py` | `baza_napedu_v9_*.stl` | sprawdzone szczęki i palce oporowe; ściana z silnikiem wpuszczonym (wycięcie U, uszy od strony sprzęgła); krótsza płyta bez słupków ULN | górą płyty na stole |
-| `obudowa_elektroniki.py` | `obudowa_elektroniki_v9_*.stl` | korpus ze słupkami Arduino z tyłu, USB-C w dnie, DC po lewej i IR po prawej | na płasko, tylną ścianą na stole |
+| `baza_napedu.py` | `baza_napedu_v9_*.stl` | sprawdzone szczęki i palce oporowe; ściana z silnikiem wpuszczonym (wycięcie U, uszy od strony sprzęgła); krótsza płyta bez słupków ULN; płyta poszerzona nad tunelem IR (dach) z wycięciem nad wiązką D5 | górą płyty na stole |
+| `obudowa_elektroniki.py` | `obudowa_elektroniki_v9_*.stl` | korpus ze słupkami Arduino z tyłu, USB-C w dnie, DC po lewej i IR po prawej w bocznym tunelu (gruba ściana z okienkiem odbiornika, otworami na wkrętak i 2 × M3 do bazy) | na płasko, tylną ścianą na stole |
 | `pokrywa_elektroniki.py` | `pokrywa_elektroniki_v9_*.stl` | demontowana od przodu wraz z ULN2003 i SBC-Buck02 | zewnętrznym licem na stole, słupki do góry |
-| `zlozenie_podglad.py` | — | podgląd całości z atrapami, kontrola kolizji i celowania IR | — |
+| `zlozenie_podglad.py` | — | podgląd całości z atrapami, kontrola kolizji, nasuwania korpusu w bazę i celowania IR | — |
 | `naped_v9.py` | — | układ 4b i geometria trzech części; korzysta z mechaniki i wymiarów podzespołów `naped_model.py` (modelu odniesienia v8) | — |
 | `szkice/widoki_v8.py` | `szkice/widoki_v8.png` | przekroje złożenia liczone z modelu | — |
 | `szkice/widok_silnika_v9.py` | `szkice/widok_silnika_v9.png` | przekroje mocowania silnika v9 (wałek w sprzęgle, śruby i nakrętki uszu) | — |
-| `szkice/widok_sruby_v9.py` | `szkice/widok_sruby_v9.png` | przekroje mocowań śrubowych v9 (kieszenie nakrętek, wybrania łbów, blokada M5) | — |
+| `szkice/widok_sruby_v9.py` | `szkice/widok_sruby_v9.png` | przekroje mocowań śrubowych v9 (kieszenie nakrętek, także w ścianie tunelu IR, wybrania łbów, blokada M5) | — |
+| `szkice/widok_oslony_ir_v9.py` | `szkice/widok_oslony_ir_v9.png` | przekroje bocznej obudowy płytki IR v9 (tunel, okienko, otwory na wkrętak, śruby M2,5 i M3, wiązka D5) | — |
 | `szkice/szkic_wariantu3.py` | `szkice/wariant3.png` | szkic wariantu 3 „siodło” (elektronika płasko na prowadnicy i po bokach), opisy po angielsku | — |
 | `szkice/szkic_wariantu4.py` | `szkice/wariant4.png` | szkic wariantu 4 „L” (elektronika pionowo pod silnikiem, dwie warstwy płytek w poprzek prowadnicy), opisy po angielsku | — |
 | `szkice/szkic_wariantu4b.py` | `szkice/wariant4b.png` | szkic wariantu 4b „L” z prostymi wtykami Dupont (obudowa +8 mm w lewo, płytki przesunięte), opisy po angielsku | — |
@@ -51,6 +52,7 @@ $PY naped_przedni/zlozenie_podglad.py      # kolizje + kąty IR, bez STL
 $PY naped_przedni/szkice/widoki_v8.py      # przekroje → szkice/widoki_v8.png
 $PY naped_przedni/szkice/widok_silnika_v9.py # silnik v9 → szkice/widok_silnika_v9.png
 $PY naped_przedni/szkice/widok_sruby_v9.py  # śruby v9 → szkice/widok_sruby_v9.png
+$PY naped_przedni/szkice/widok_oslony_ir_v9.py # obudowa IR v9 → szkice/widok_oslony_ir_v9.png
 $PY naped_przedni/szkice/szkic_wariantu3.py  # wariant 3 → szkice/wariant3.png
 $PY naped_przedni/szkice/szkic_wariantu4.py  # wariant 4 → szkice/wariant4.png
 $PY naped_przedni/szkice/szkic_wariantu4b.py # wariant 4b → szkice/wariant4b.png
@@ -60,11 +62,11 @@ Pliki v7 (z usuniętym uchwytem IR) są w `archiwum_v7/`.
 
 ## Rozmieszczenie i przymiarka v9
 
-STL do pierwszej przymiarki (silnik wpuszczony, śruby nylonowe z nakrętkami, blokada M5; 2026-12-05): [baza](../stl/baza_napedu_v9_20261205_160158.stl), [korpus](../stl/obudowa_elektroniki_v9_20261205_161537.stl) (prawe łączniki bazy połączone), [pokrywa](../stl/pokrywa_elektroniki_v9_20261205_160204.stl). Poprzednie: `*_v9_20261204_1806*.stl` (wkręty do PLA, M4), `*_v9_20261203_2157*.stl` (ściana silnika z v8).
+STL do pierwszej przymiarki (silnik wpuszczony, śruby nylonowe z nakrętkami, blokada M5, boczny tunel IR ze wzmocnioną nasadą; 2026-12-05): [baza](../stl/baza_napedu_v9_20261205_221031.stl), [korpus](../stl/obudowa_elektroniki_v9_20261205_223113.stl), [pokrywa](../stl/pokrywa_elektroniki_v9_20261205_160204.stl). Poprzednie: `obudowa_elektroniki_v9_20261205_221035.stl` (tunel bez wzmocnienia nasady), `baza_napedu_v9_20261205_210422.stl` i `obudowa_elektroniki_v9_20261205_210426.stl` (osłona IR z klinem, paskiem i podpartym żebrem), `baza_napedu_v9_20261205_202047.stl` i `obudowa_elektroniki_v9_20261205_202051.stl` (sam daszek i żebro), `baza_napedu_v9_20261205_160158.stl` i `obudowa_elektroniki_v9_20261205_161537.stl` (bez osłony IR), `*_v9_20261204_1806*.stl` (wkręty do PLA, M4), `*_v9_20261203_2157*.stl` (ściana silnika z v8).
 
 ![Wariant 4b — rozmieszczenie płytek](szkice/wariant4b.png)
 
-Korpus ma 79,8 mm szerokości między zewnętrznymi licami (82,8 mm razem z drukowanymi tulejami IR). Poszerzenie o 8 mm jest tylko po lewej. Dno leży na Z −110,4; wysokość od góry płyty do dna wynosi 115,4 mm. Uskok pod sprzęgłem zaczyna się przy Y 10, a górna część boków przy Y 23,6 — śruby sprzęgła pozostają dostępne z boku.
+Korpus ma 79,8 mm szerokości między zewnętrznymi licami (98,0 mm razem z tunelem IR; tyle samo ma płyta bazy). Poszerzenie o 8 mm jest tylko po lewej. Dno leży na Z −110,4; wysokość od góry płyty do dna wynosi 115,4 mm. Uskok pod sprzęgłem zaczyna się przy Y 10, a górna część boków przy Y 23,6 — śruby sprzęgła pozostają dostępne z boku.
 
 **Silnik wpuszczony w ścianę** (2026-12-04): korpus przechodzi przez wycięcie U otwarte w dół (druk bez mostków), a uszy przykręca się do ściany od strony sprzęgła. Płaszczyzna uszu leży w Y 27 (tuleja 1,5 + sprzęgło 24,5 + luz 0,5 + 0,5). W sprzęgle jest 8 mm wałka silnika, czyli cały odcinek ponad tuleją, i 11,5 mm czopu śruby. Śruby M3 × 8 mają łby przy sprzęgle (ok. 5,7 mm odstępu). Nakrętki są za ścianą: uskoki przy nogach blokują ich obrót, a regulacja ±1,5 mm w Z pozostaje.
 
@@ -72,11 +74,20 @@ Korpus ma 79,8 mm szerokości między zewnętrznymi licami (82,8 mm razem z druk
 
 Arduino stoi elementami do przodu, USB-C w dół (otwór 13 × 8). Wtyki D3 i D8–D11 mijają prawe krawędzie przednich płytek w pasie szerokości 6,8 mm; wtyki zasilania są nad przetwornicą. Założenia do przymiarki: 22,5 mm od płytki Arduino do końca prostego wtyku + 4 mm na zgięcie; 20 mm od powierzchni ULN2003 łącznie z wtykami. Przy zacisku SBC-Buck02 po stronie dwóch otworów pozostaje 22,2 mm na wiązkę. Przepust IR Ø7 jest pod płytką w prawej ścianie; dioda D5 świeci pod kątem 27°.
 
+**Obudowa boczna IR** (2026-12-05): zamiast niepełnej osłony (daszek, klin, pasek, żebro z podporą) płytka siedzi w prostym tunelu z boku korpusu, na całej jego długości (Y 10…58,5), z prostą ścianą zewnętrzną:
+- **ściana zewnętrzna** X 46,6…54,1 (7,5 mm), 0,5 mm za najwyższymi elementami płytki (7,2 mm z PCB wg Mousera). Ma stożkowe okienko Ø6→10 nad odbiornikiem i dwa otwory Ø6 na wkrętak naprzeciw śrub M2,5. Nad górnym otworem zostałby mostek 0,8 mm, więc otwór jest otwarty do góry szczeliną; zamyka ją płyta bazy;
+- **dno** na Z −40 (spód −42,4), zewnętrzna krawędź zaokrąglona R3. Przy ścianie korpusu od spodu biegnie ciągły klin 6 × 6 mm (`ir_root_gusset`), do Z −48,4: zwiększa wysokość styku z 2,4 do 8,4 mm, wzmacniając tunel przed przykręceniem bazy. Nie zabiera miejsca wewnątrz tunelu. Pod płytką jest ponad 10 mm na wtyk JST, a kabel wchodzi do korpusu przepustem Ø7;
+- **dach** tworzy płyta bazy, poszerzona do X 54,1. Od Y 27 jej spód jest podniesiony do Z 1 nad górnym narożnikiem płytki, a dalej do tyłu płyta ma wycięcie X 35,9…45,1. Tył tunelu jest otwarty, więc wiązka D5 ma wolne pole do elewacji 76° (aparaty 22–32°).
+
+Płytka i celowanie są bez zmian. Śruby M2,5 × 12 wkręca się z zewnątrz przez otwory Ø6 (łeb Ø5 przechodzi). Łby leżą na przodzie płytki, a nakrętki nylonowe siedzą w sześciokątnych gniazdach przy wewnętrznym licu prawej ściany, wsuwane od środka korpusu. Po prawej korpus łączą z bazą dwie M3 × 10 przez grubą ścianę tunelu (X 49,6, Y 17,6 i 53,5). Łby są w wybraniach płyty, nakrętki w kieszeniach wsuwanych od środka tunelu. Prawe łączniki wewnątrz korpusu (wcześniej scalone) zniknęły. Tuleje i podpórki płytki są okrągłe: „dziubek” był skosem łzy pod druk dnem na stole, zbędnym przy druku tylną ścianą. Złożenie jest bez kolizji, nasuwanie korpusu bez zaczepień, a dojście wkrętakiem i do kieszeni nakrętek wolne.
+
+![Obudowa boczna IR v9](szkice/widok_oslony_ir_v9.png)
+
 **Druk i montaż** ([śruby v9](SRUBY.md)):
 
-1. Bazę i pokrywę drukuj płaskim licem na stole. Korpus drukuj na płasko, tylną ścianą na stole. Podpory potrzebne są tylko pod stropem uskoku (od stołu), pod spodami łączników bazy i pokrywy (każda ma co najmniej 10 mm miejsca) oraz krótkie mostki nad kieszeniami nakrętek. Dwa prawe łączniki bazy (przy IR) są połączone w jeden blok — w szczelinie 1,1 mm nie zmieściłaby się podpora.
+1. Bazę i pokrywę drukuj płaskim licem na stole. Korpus drukuj na płasko, tylną ścianą na stole. Podpory potrzebne są tylko pod stropem uskoku (od stołu), pod spodami łączników bazy i pokrywy (każda ma co najmniej 10 mm miejsca) oraz krótkie mostki nad kieszeniami nakrętek. Tunel IR nie wymaga podpór: ściana, dno i klin u nasady rosną od stołu, a otwory Ø6, okienko i kieszenie nakrętek mają tylko krótkie stropy (szczelina nad górnym otworem kończy się skosem 45°). Na bazie poszerzenie płyty nad tunelem leży na stole.
 2. Wsuń silnik od dołu w wycięcie U ściany (uszy od strony sprzęgła). Włóż 2 × M3 × 8 od strony sprzęgła, nakrętki wsuń od dołu między korpus a uskoki i wstępnie dokręć w środku owali. Załóż sprzęgło do oporu na wałek, wsuń bazę do oporu na jaskółkę (sprzęgło nasuwa się na czop) i zablokuj śrubą M5 × 20 (nakrętka w kieszeni lewej szczęki). Sprawdź współosiowość, dokręć uszy (krótki wkrętak kątowy PH1 — między czołem prowadnicy a łbem jest ok. 24 mm) i sprawdź, czy śruby sprzęgła dociskają spłaszczenie wałka.
-3. Przed założeniem korpusu zamontuj IR, gniazdo DC i Arduino (3 × M3 × 10 od tyłu + kołek przy D8). Wsuń nakrętki M3 w kieszenie czterech górnych łączników (od środka korpusu) i czterech łączników pokrywy (w pionie). Wepnij proste przewody. Nasuń korpus od dołu i przykręć czterema M3 × 10 od góry płyty (łby w wybraniach).
+3. Przed założeniem korpusu zamontuj gniazdo DC i Arduino (3 × M3 × 10 od tyłu + kołek przy D8). Wsuń nakrętki M2,5 w gniazda przy prawej ścianie (od środka korpusu), włóż płytkę IR do tunelu od góry (dach to płyta bazy), przełóż kabel JST przez przepust Ø7 i wkręć 2 × M2,5 × 12 z zewnątrz przez otwory Ø6. Wsuń nakrętki M3 w kieszenie dwóch lewych łączników (od środka korpusu), dwóch kieszeni w ścianie tunelu (od środka tunelu) i czterech łączników pokrywy (w pionie). Wepnij proste przewody. Nasuń korpus od dołu i przykręć czterema M3 × 10 od góry płyty (łby w wybraniach).
 4. Na stole przykręć ULN i przetwornicę do przedniej pokrywy śrubami M3 × 12 od zewnątrz. Zacisk skieruj w lewo i okabluj go **przed zamknięciem**. Podłącz silnik i ULN, ułóż wiązkę poza słupkami; wsuń pokrywę od przodu i przykręć czterema M3 × 10 do nakrętek w łącznikach korpusu.
 5. Bez zasilania sprawdź pełny przesuw i przechył przy głowicy z pokrętłami; na szkicu od tylnej ściany do zacisku jest tylko 5,5 mm, a od sprzęgła do góry zacisku 0,75 mm. Sprawdź też miejsce na kabel USB-C pod dnem i kadr używanego obiektywu.
 
@@ -212,6 +223,7 @@ Sprawdzone: każda część to jedna poprawna bryła, złożenie bez kolizji z a
 - [ ] Wtyki Dupont na listwach Arduino z zagięciem → `dupont_top`, `dupont_bend`.
 - [ ] Gniazdo DC panelowe: gwint, nakrętka, długość za ścianą → `dc_panel_hole`, `dc_panel_nut`, `dc_panel_depth`.
 - [ ] Wtyk JST płytki IR z zagięciem kabla → `plug_reach`; łeb M2,5 → `ir_screw_head_*`.
+- [ ] Płytka IR: wysokość najwyższych elementów i położenie odbiornika → `ir_parts_height`, `receiver_xy` (ściana tunelu i okienko).
 
 ## Otwarte kwestie
 
@@ -222,6 +234,10 @@ Sprawdzone: każda część to jedna poprawna bryła, złożenie bez kolizji z a
 
 ## Historia zmian
 
+- 2026-12-05 v9 — wzmocnione połączenie tunelu IR z korpusem: ciągły klin 6 × 6 mm od spodu dna, przy prawej ścianie. Wysokość styku 8,4 zamiast 2,4 mm; wnętrze tunelu, przewód, płytka, śruby i gabaryty bez zmian. Druk tylną ścianą na stole bez dodatkowych podpór. Nowy STL tylko korpusu: `obudowa_elektroniki_v9_20261205_223113.stl`; baza i pokrywa pozostają poprzednie.
+- 2026-12-05 v9 — osłona IR zastąpiona boczną obudową (tunelem) na całej długości korpusu, bez skosów 45°: ściana zewnętrzna X 46,6…54,1 z okienkiem Ø6→10 nad odbiornikiem i dwoma otworami Ø6 na wkrętak (górny otwarty do płyty), dno Z −40, dach z płyty bazy (od Y 27 spód Z 1, wycięcie nad wiązką D5, tył otwarty). Płytka i celowanie bez zmian. M2,5 × 12 wkręcane z zewnątrz, nakrętki w gniazdach w korpusie. Prawe łączniki bazy zastąpione 2 × M3 × 10 przez ścianę tunelu (nakrętki wsuwane od środka tunelu). Tuleje płytki okrągłe (bez łzy po druku dnem). Szerokość 98 mm. Złożenie, nasuwanie i dojście narzędzi bez kolizji, nowe STL bazy i korpusu.
+- 2026-12-05 v9 — osłona IR wzmocniona: żebro na korpusie z trójkątną podporą od spodu, na bazie klin w narożniku (ściana – daszek – górna krawędź płytki) i pionowy pasek 8 × 2 przed środkiem płytki z okienkiem Ø5 na odbiornik. Pasek opiera się o czoło żebra (cofnięte pod nim do X 46,2, luz 0,4), więc korpus dalej nasuwa się od dołu. Lico osłony w X 48,6 (płytka z elementami 7,2 mm wg Mousera; atrapa z odbiornikiem). Druk bez podpór, złożenie i próba nasuwania bez kolizji, nowe STL bazy i korpusu.
+- 2026-12-05 v9 — niepełna osłona płytki IR przed uderzeniem: daszek na płycie bazy (poszerzenie do X 47,5 od Y 27, spód Z 1) i żebro 2 mm na korpusie pod dolną krawędzią płytki (od JST za przepustem, od D5 ścięte 45° — druk bez podpór). Lico płytki, D5 i kabel JST otwarte; wiązka D5 wolna do 76°. Złożenie bez kolizji, nowe STL bazy i korpusu, podgląd `szkice/widok_oslony_ir_v9.png`.
 - 2026-12-05 v9 — korpus drukowany na płasko (tylną ścianą na stole). Dwa prawe łączniki bazy (przy IR, Y 41 i 51,1) połączone w jeden blok: szczelina 1,1 mm nad przednim łącznikiem wymagałaby podpory, która się tam nie mieści. Złączane są łączniki na tej samej osi X ze szczeliną < `pad_merge_gap` (5 mm). Otwory i kieszenie nakrętek bez zmian, złożenie bez kolizji, nowy STL korpusu.
 - 2026-12-05 v9 — wszędzie nylonowe śruby krzyżowe z łbem soczewkowym (DIN 7985 / ISO 7045): pogłębienia stożkowe usunięte, w płycie bazy wybrania Ø6,6 × 2,7 na łby. Wkręty do PLA zastąpione nakrętkami M3 w kieszeniach łączników korpusu (baza: wsuwane od środka w X, pokrywa: w Z); prawy przedni łącznik bazy przeniesiony do Y 41, za łby śrub IR; łączniki pokrywy węższe (przy przetwornicy). Blokada Arca M5 × 20 zamiast M4 (otwór 5,5, kieszeń 8,3 × 4,5); v8 zachowuje M4. Złożenie bez kolizji (z atrapami łbów i nakrętek), nowe STL, podgląd `szkice/widok_sruby_v9.png`.
 - 2026-12-04 v9 — silnik wpuszczony w ścianę: korpus przechodzi przez wycięcie U otwarte w dół, uszy przykręcone od strony sprzęgła (M3 × 8, łby przy sprzęgle), nakrętki za ścianą blokowane uskokami. Płaszczyzna uszu w Y 27 (tuleja 1,5 + sprzęgło 24,5 + luz 1), wałek silnika w sprzęgle 8 mm (było 5,5), cały odcinek ponad tuleją. Sprzęgło zmierzone Ø18,5 × 24,5. Uskok obudowy przesunięty do Y 23,6 (1 mm do czoła silnika). Złożenie bez kolizji, nowe STL trzech części, podgląd `szkice/widok_silnika_v9.png`.

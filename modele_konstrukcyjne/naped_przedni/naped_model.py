@@ -225,6 +225,9 @@ jst_center_y = 8.89
 # x = 25,4, świeci w płaszczyźnie płytki w kierunku +x; D4 i odbiornik
 # patrzą prostopadle (tu: na zewnątrz, w +X).
 side_led_xy = (24.892, 8.89)      # czoło D5 na krawędzi płytki
+receiver_xy = (14.73, 8.89)       # odbiornik 38 kHz („pionowy”, patrzy w +z)
+receiver_diameter = 5.0           # przybliżony obrys odbiornika w atrapie
+ir_parts_height = 7.2 - pcb_thickness   # najwyższe elementy (Mouser: 7,2 z PCB)
 side_led_height = 0.55            # oś świecenia D5 nad przodem płytki
 ir_beam_elevation = 27.0          # oś D5 nad płaszczyzną prowadnicy
                                   # (a6000 ok. 22°, a7 II ok. 31,5°)
@@ -890,7 +893,9 @@ def dummy_uln():
     return board.union(parts)
 
 
-def dummy_ir_pcb():
+def dummy_ir_pcb(nuts=True):
+    """Płytka IR z JST, wtykiem, D5 i odbiornikiem; nuts — nakrętki M2,5
+    z przodu (v8; w v9 tam są łby śrub)."""
     def local_cyl(px, py, z0, z1, d):
         return cq.Workplane("XY", origin=(px, py, z0)).circle(d / 2).extrude(z1 - z0)
 
@@ -901,8 +906,9 @@ def dummy_ir_pcb():
     jst = block(0.0, 8.0, 3.9, 13.8, t, t + 5.0)
     plug = block(-plug_reach, 0.0, 4.0, 13.8, t + 0.3, t + 4.8)
     d5 = block(side_led_xy[0] - 3.2, side_led_xy[0], 8.09, 9.69, t, t + 1.1)
-    body = pcb.union(jst).union(plug).union(d5)
-    for px, py in pcb_holes:        # nakrętka nylonowa M2,5 (po przekątnej 5,8)
+    receiver = local_cyl(*receiver_xy, t, t + ir_parts_height, receiver_diameter)
+    body = pcb.union(jst).union(plug).union(d5).union(receiver)
+    for px, py in pcb_holes if nuts else ():   # nakrętka nylonowa M2,5 (po przekątnej 5,8)
         body = body.union(local_cyl(px, py, t, t + ir_nut_height, 5.8))
     return pcb_frame(body)
 

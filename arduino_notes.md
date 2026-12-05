@@ -182,6 +182,26 @@ W obudowie elektroniki znajdują się dwa mocowania śrubowe bardzo blisko siebi
 Zastanawiam się jeszcze na niewielką, niepełną zabudową nadajnika IR.
 Chodzi o mechaniczną osłonę ponieważ najnik jest na brzegu i łatwo będzie uderzyć w niego.
 
+ - -
+
+Ok, ale możemy dodąć też wzmocnienie po drugiej stronie - taki trójkątny element w samym rogu aby wypełnił narożnik. Co do tej  ściany to po przeciwenj stronie od nadajnika IR można dać mu podporę trójkątnego profilu bo w tym kształcie łatwo go będzie ułamać. Jeśłi damy solidą podporę a po drugiehj stronie w rogu obudowy jakiś trójątny element to powinno wsytarczyć. Moglibyśmy spróbować połączyć je jakoś np. dwoma żebrami albo wąskim profilem z minimalny otworem na  środku płytki nadajnika bo tam zdaje sie jest odbiornik który kiedyś może się przydać.
+
+ - - -
+
+
+Złożona konstrukcja. A nie moglibyśmy dodać z boku obudowę tego nadajnika IR. Przewód komunikacyjny wychodzi z boku płytki a nie do góry. Ewentualnie wystarczy otwór aby zystakć widocznośc odbiornika IR plus dodatkowo dwa otwory śrubokręt do montażu śrub. Można przecież wyjść ponad płytkę nadajnika IR i ten boczny otówr w obudowie i tam zrobiś łączenie srubami obudowy elektroniki z bazą napędu. Mam na myśli taki tunel z grubszymi ściankami. Nie zasłoni on przeciez nadajnika IR. Baza napędu od strony nadajnika IR ma dwa schodki. Obudowę można by zrobić od brzegu na całej jego szerokości rezygując z tej równi pochyłej. Obudowę elektroniki i bazę napędu można by skręcić dwiema śrubami.
+Nie będziemy mieli tak skomplikowanego ujładu wsporników.
+Zauważyłem że podpory nadanika IR i tuleje montażowe przybały ksztłat kropli - taki dziubek powstał i nie są w pełni okrągłe.
+
+
+
+
+
+ - - -
+
+
+
+Ok. Chciałbym wprowadzić tylko niewielką zmianę a mianowicie poszerzyć ściankę boczną tunelu nadajnika IR. Chodzi mi o ten cienki fragment łączenia ze scianą boczną obudowy elektroniki. Przed przykręceniem sam tak elemet łatwo byłoby ułamać np. przy mintażu. Przy samym łączeniu dodałbym wzmocnienie aby zwiększyć kontakt ze ściną elektroniki.
 
 
 

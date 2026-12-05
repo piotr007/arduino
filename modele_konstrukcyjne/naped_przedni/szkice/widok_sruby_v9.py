@@ -1,8 +1,9 @@
 """Przekroje mocowań śrubowych v9 (`naped_v9.py`) → `widok_sruby_v9.png`.
 
 Nylonowe śruby krzyżowe z łbem soczewkowym: kieszenie nakrętek M3
-w łącznikach korpusu (baza ↔ korpus, pokrywa ↔ korpus), wybrania łbów w płycie
-bazy i blokada Arca M5 w lewej szczęce. Kolorowe: baza (niebieska), korpus
+w łącznikach korpusu (baza ↔ korpus, pokrywa ↔ korpus) i w ścianie tunelu IR
+(dwie śruby tunel ↔ baza), wybrania łbów w płycie bazy i blokada Arca M5
+w lewej szczęce. Kolorowe: baza (niebieska), korpus
 (zielony), pokrywa (pomarańczowa); szare: atrapy śrub, nakrętek i prowadnicy.
 Uruchamiać środowiskiem CadQuery z katalogu modele_konstrukcyjne:
   $PY naped_przedni/szkice/widok_sruby_v9.py
@@ -25,7 +26,8 @@ import widok_silnika_v9 as ws  # noqa: E402  (section/draw, ten sam styl)
 
 ws.PARTS = [(v9.build_base(), "#4682c8"), (v9.build_box(), "#5aaa5a"),
             (v9.build_lid(), "#f0a02d")]
-ws.DUMMIES = [nm.dummy_rail(), v9.dummy_mount_screws(), v9.dummy_lock_screw()]
+ws.DUMMIES = [nm.dummy_rail(), v9.dummy_mount_screws(), v9.dummy_lock_screw(),
+              v9.dummy_ir_screws()]
 
 fig = plt.figure(figsize=(16, 10))
 gs = fig.add_gridspec(2, 3)
@@ -33,12 +35,12 @@ gs = fig.add_gridspec(2, 3)
 z_nut = -v9.nut_skin - v9.nut_height / 2
 ax = fig.add_subplot(gs[0, :2])
 ws.draw(ax, "z", z_nut, f"Z góry, Z = {z_nut:.1f}: nakrętki łączników bazy "
-        "(wsuwane od środka w X)", (8, 60), (-46, 40), "Y [mm]", "X [mm]")
+        "i tunelu IR (wsuwane od środka w X)", (8, 60), (-46, 56), "Y [mm]", "X [mm]")
 
 y_nut = v9.lid_in - v9.nut_skin - v9.nut_height / 2
 ax = fig.add_subplot(gs[0, 2])
 ws.draw(ax, "y", y_nut, f"Y = {y_nut:.1f}: nakrętki łączników pokrywy\n"
-        "(wsuwane w Z od strony środka)", (-46, 40), (-112, 2), "X [mm]", "Z [mm]")
+        "(wsuwane w Z od strony środka)", (-46, 56), (-112, 2), "X [mm]", "Z [mm]")
 
 x0, y0 = v9.base_mounts[0]
 ax = fig.add_subplot(gs[1, 0])

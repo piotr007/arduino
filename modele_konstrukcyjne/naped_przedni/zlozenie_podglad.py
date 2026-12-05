@@ -6,7 +6,9 @@ nosidło aparatu z czujnikami pilota, czop śruby, sprzęgło, silnik ze śrubam
 i nakrętkami uszu, Arduino, ULN2003, płytkę IR ze śrubami i osią świecenia,
 przetwornicę z nakrętkami, gniazdo DC i strefę wtyków Dupont.
 Uruchomiony z terminala wypisuje:
-  - objętości przenikania par brył (powinny być 0),
+  - objętości przenikania par brył (powinny być 0), próbę nasuwania
+    korpusu z płytką IR od dołu w bazę i dostęp przy montażu płytki IR
+    (wkrętak, wsuwanie nakrętek),
   - kąt między osią świecenia diody bocznej D5 a kierunkiem na czujnik
     pilota każdego aparatu (stały — aparat jedzie razem z napędem),
   - wymiary części i najważniejsze luzy.
@@ -42,9 +44,9 @@ dummies = {
     "blokada_arca_m5": v9.dummy_lock_screw(),
     "arduino": v9.dummy_arduino(),
     "uln2003": v9.dummy_uln(),
-    "plytka_ir": nm.dummy_ir_pcb().translate((v9.ir_dx, 0, 0)),
-    "sruby_ir": nm.dummy_ir_screws().translate((v9.ir_dx, 0, 0)),
-    "os_ir": nm.dummy_ir_beam().translate((v9.ir_dx, 0, 0)),
+    "plytka_ir": v9.dummy_ir_pcb(),
+    "sruby_ir": v9.dummy_ir_screws(),
+    "os_ir": v9.dummy_ir_beam(),
     "przetwornica": v9.place_buck(nm.dummy_buck()),
     "nakretki_przetwornicy": v9.place_buck(nm.dummy_buck_nuts()),
     "gniazdo_dc": v9.dummy_dc_jack(),
@@ -97,6 +99,47 @@ def report():
         dot = sum(a * b for a, b in zip(d, n)) / length
         off = math.degrees(math.acos(max(-1.0, min(1.0, dot))))
         print(f"  {name:6s}| {length:6.0f} mm | {elev:5.1f}°        | {off:5.1f}°")
+
+    ir_x = dummies["plytka_ir"].val().BoundingBox().xmax
+    roof = math.degrees(math.atan2(v9.ir_roof_z0 - c[2], c[1] - v9.ir_roof_y0))
+    print(f"Obudowa IR (tunel): ściana X {v9.ir_wall_x0:.1f}…{v9.ir_wall_x1:.1f} "
+          f"({v9.ir_wall_x0 - ir_x:.1f} mm za płytką), dno Z {v9.ir_floor_z:.1f}, "
+          f"dach od Y {v9.ir_roof_y0:.0f}; nad D5 wolne do elewacji {roof:.0f}°")
+    ys = ", ".join(f"{y:.1f}" for _, y in v9.ir_base_screws)
+    print(f"  śruby M3 tunel ↔ baza: X {v9.ir_screw_x:.1f}, Y {ys}; okienko "
+          f"Ø{v9.ir_window_d[0]:.0f}→{v9.ir_window_d[1]:.0f}, otwory na wkrętak "
+          f"Ø{v9.ir_driver_hole:.0f}; wycięcie płyty nad D5 X {v9.xr:.1f}…"
+          f"{v9.ir_notch_x1:.1f}")
+    print(f"  połączenie tunelu z korpusem: klin {v9.ir_root_gusset:.1f} × "
+          f"{v9.ir_root_gusset:.1f} mm pod dnem, wysokość styku "
+          f"{v9.wall + v9.ir_root_gusset:.1f} mm zamiast {v9.wall:.1f} mm")
+
+    # Korpus z płytką IR wsuwany od dołu w bazę: baza nad położeniem
+    # końcowym nie może zahaczyć o korpus ani o płytkę.
+    on_box = parts["obudowa"].union(dummies["plytka_ir"]).union(dummies["sruby_ir"])
+    hits = [s for s in (0.5, 2.0, 6.0, 15.0, 30.0)
+            if overlap(parts["baza"].translate((0, 0, s)), on_box) > 0.01]
+    print("Nasuwanie korpusu od dołu: " + ("bez zaczepień" if not hits
+                                           else f"!! zaczepia przy {hits} mm"))
+    bad += len(hits)
+
+    # Montaż płytki IR: wkrętak przez otwory w ścianie tunelu do łbów M2,5,
+    # nakrętki M2,5 wsuwane od środka korpusu, M3 tunelu od środka tunelu.
+    access = []
+    for px, py in nm.pcb_holes:
+        _, y, z = nm.pcb_point(px, py, 0)
+        access.append(("wkrętak M2,5", parts["obudowa"].union(parts["baza"]),
+                       nm.cyl_x(y, z, v9.ir_front_x + 2.0, v9.ir_wall_x1 + 15, 5.0)))
+        access.append(("nakrętka M2,5", parts["obudowa"], v9.hex_x(y, z, 20, v9.right, 5.0)))
+    f = v9.nut_pocket_flats / 2 - 0.1
+    for x, y in v9.ir_base_screws:
+        access.append(("nakrętka M3 tunelu", parts["obudowa"].union(dummies["plytka_ir"]),
+                       nm.block(v9.ir_front_x, x, y - f, y + f,
+                                -v9.nut_skin - v9.nut_height - 0.1, -v9.nut_skin - 0.1)))
+    blocked = [n for n, body, path in access if overlap(body, path) > 0.01]
+    print("Dostęp (wkrętak, wsuwanie nakrętek IR): " + (
+        "wolny" if not blocked else f"!! zablokowany: {blocked}"))
+    bad += len(blocked)
 
     for name, body in parts.items():
         bb = body.val().BoundingBox()

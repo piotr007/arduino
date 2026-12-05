@@ -1,5 +1,4 @@
 """Napęd v9, wariant 4b. Współrzędne montażowe w mm, jak w naped_model (v8)."""
-import itertools
 import math
 
 import cadquery as cq
@@ -32,6 +31,7 @@ ear_screw_head = pan_head_m3
 lock_hole, lock_nut_flats, lock_nut_thickness = 5.5, 8.3, 4.5   # blokada Arca M5 × 20
 nut_pocket_flats = nut_flats + 0.2      # kieszeń nakrętki M3 w łączniku
 nut_pocket_height = nut_height + 0.3
+nut_corner = nut_pocket_flats / math.sqrt(3)
 nut_skin = 2.8                  # materiał łącznika między licem a nakrętką
 
 motor_face_y = m.motor_boss_height + m.coupler_length + coupler_play
@@ -81,20 +81,45 @@ buck_holes = [(buck_l + x, buck_top - y) for x, y in m.buck_holes]
 dc_y, dc_z = 44.0, -50.0
 ir_dx = xr - m.w2
 ir_cable_y, ir_cable_z = lid_in - 7.0, -35.0
+neck_end = m.y_rear - m.lug_length       # koniec szyjki płyty bazy
+
+# Obudowa boczna płytki IR (2026-12-05): tunel na korpusie. Ściana zewnętrzna
+# i dno biegną od tylnego lica korpusu (przy druku leży na stole: bez skosów
+# i podpór) do czoła pokrywy; dachem nad płytką jest płyta bazy. Za płytką
+# płyta ma wycięcie, a tunel jest otwarty z tyłu: tędy świeci D5. W ścianie
+# zewnętrznej okienko na odbiornik i dwa otwory na wkrętak: śruby M2,5
+# wkręcane z zewnątrz (łby na płytce), nakrętki w gniazdach wewnątrz
+# korpusu. Ściana jest pogrubiona i trzyma dwie śruby M3 do bazy (nakrętki
+# wsuwane od środka tunelu przed nałożeniem bazy) — zamiast prawych
+# łączników wewnątrz korpusu. Płytka IR bez zmian położenia.
+ir_front_x = xr + m.ir_standoff + m.pcb_thickness       # przód płytki
+ir_top_x = ir_front_x + m.ir_parts_height               # odbiornik, JST
+ir_wall_x0 = ir_top_x + 0.5               # lico wewnętrzne ściany zewnętrznej
+ir_screw_x = ir_wall_x0 + 3.0             # oś śrub M3 tunel ↔ baza
+ir_wall_x1 = ir_screw_x + nut_corner + 1.2              # lico zewnętrzne
+ir_floor_z = ir_cable_z - m.ir_cable_hole / 2 - 1.5    # lico wewnętrzne dna
+ir_root_gusset = 6.0                      # klin 6 × 6 pod dnem przy ścianie korpusu
+ir_roof_y0 = 27.0                         # dach nad płytką od Y (za D5)
+ir_roof_z0 = 1.0                          # spód dachu nad narożnikiem płytki
+ir_notch_x1 = ir_screw_x - pan_recess[0] / 2 - 1.2     # wycięcie płyty nad wiązką
+ir_window_d = (6.0, 10.0)                 # okienko odbiornika: stożek do zewnątrz
+ir_driver_hole = 6.0                      # otwór na wkrętak; łeb M2,5 przechodzi
+ir_nut_pocket = (5.0 + 0.2, m.ir_nut_height + 0.3)     # gniazdo M2,5: rozwartość, głębokość
+ir_nut_boss = 2 * (ir_nut_pocket[0] / math.sqrt(3) + 1.2)
+ir_base_screws = [(ir_screw_x, neck_end + 6.0), (ir_screw_x, front - 5.0)]
+_ir_rx = m.pcb_point(*m.receiver_xy, 0.0)
+
 
 # Łączniki M3 z kieszenią na nakrętkę: osobne osie mocowania bazy (Z)
 # i pokrywy (Y). Nakrętki bazy wsuwane od środka korpusu w X, pokrywy w Z
-# (od strony z dala od narożnika). Prawy przedni łącznik bazy stoi za
-# wybraniami na łby śrub IR.
-base_mounts = [(left + 3.5, shoulder + wall + 3.5), (left + 3.5, lid_in - 5),
-               (right - 3.5, 41.0), (right - 3.5, lid_in - 5)]
+# (od strony z dala od narożnika). Po prawej bazę trzymają śruby w ścianie
+# tunelu IR (ir_base_screws).
+base_mounts = [(left + 3.5, shoulder + wall + 3.5), (left + 3.5, lid_in - 5)]
 lid_mounts = [(x, z) for x in (left + 2.0, right - 2.0)
               for z in (-22.0, floor + 5.0)]
 pad_half = 4.5
-pad_merge_gap = 5.0             # węższą szczelinę między łącznikami bazy wypełniamy
 lid_pad_half_x = 3.95
 pilot_depth = 8.5               # głębokość przelotu w łączniku
-nut_corner = nut_pocket_flats / math.sqrt(3)
 
 assert rear - (m.tripod_front_y + m.tripod_clamp_overhang) >= 5.0
 assert ard_z + m.arduino_length < ceiling - wall
@@ -119,6 +144,39 @@ assert ((m.jaw_left_x - m.slot_half) / 2 + lock_nut_thickness / 2 + 1.0
         <= -m.slot_half), "Kieszeń nakrętki M5 przy rowku"
 assert rear - pan_head_m3[1] - (m.tripod_front_y + m.tripod_clamp_overhang) >= 2.5, (
     "Łby śrub Arduino przy zacisku głowicy")
+
+# Obudowa boczna IR
+_d5 = m.side_led_point()
+_ir_corners = [m.pcb_point(x, y, 0) for x in (0, m.pcb_length) for y in (0, m.pcb_width)]
+_ir_wall_holes = [(m.pcb_point(px, py, 0)[1:], ir_driver_hole) for px, py in m.pcb_holes]
+_ir_wall_holes.append(((_ir_rx[1], _ir_rx[2]), ir_window_d[1]))
+assert ir_wall_x0 - ir_top_x >= 0.4, "Ściana tunelu na elementach płytki"
+assert ir_wall_x0 - (ir_front_x + pan_head_m25[1]) >= 2.0, "Łeb M2,5 przy ścianie tunelu"
+assert ir_driver_hole >= pan_head_m25[0] + 0.5, "Łeb M2,5 nie przejdzie przez otwór"
+assert ir_window_d[0] >= m.receiver_diameter, "Okienko węższe niż odbiornik"
+assert ir_screw_x - m.lug_screw_hole / 2 - ir_wall_x0 >= 1.2, "Przelot M3 przy licu tunelu"
+assert ir_notch_x1 - _d5[0] - ir_dx >= 3.5, "Wycięcie płyty przy osi D5"
+assert ir_wall_x0 - ir_notch_x1 >= 0.0
+assert min(z for _, _, z in _ir_corners) - ir_floor_z >= 10.0, "Za mało miejsca na kabel JST"
+assert ir_cable_z - m.ir_cable_hole / 2 - ir_floor_z >= 1.0, "Przepust kabla przy dnie tunelu"
+assert 0 < ir_root_gusset < ir_wall_x0 - xr, "Klin poza połączeniem dna tunelu z korpusem"
+assert ir_roof_z0 - max(z for _, _, z in _ir_corners) >= 0.8, "Dach tunelu na narożniku płytki"
+assert ir_roof_y0 <= m.pcb_point(m.pcb_length, 0, 0)[1] - 3.0, "Dach nie kryje narożnika"
+assert (math.degrees(math.atan2(ir_roof_z0 - _d5[2], _d5[1] - ir_roof_y0))
+        >= m.ir_beam_elevation + 40.0), "Dach w stożku wiązki D5"
+for _x, _y in ir_base_screws:
+    for (_hy, _hz), _d in _ir_wall_holes:
+        assert (abs(_y - _hy) - _d / 2 - nut_pocket_flats / 2 >= 1.5
+                or _hz + _d / 2 <= -pilot_depth - 1.0), "Śruba M3 przy otworze ściany"
+assert ir_base_screws[0][1] - pan_recess[0] / 2 - neck_end >= 1.5, "Łeb M3 przy końcu płyty"
+assert ir_base_screws[0][1] - nut_pocket_flats / 2 - rear >= 3.0, "Kieszeń M3 przy tyle tunelu"
+assert front - ir_base_screws[1][1] - nut_pocket_flats / 2 >= 2.0, "Kieszeń M3 przy czole"
+assert right - ir_nut_pocket[1] - (m.motor_wall_half + 2.0) >= 0.0, "Gniazdo M2,5 przy ścianie silnika"
+assert (m.ir_screw_length - (wall + m.ir_standoff + m.pcb_thickness)
+        >= m.ir_nut_height + 0.5), "Śruba M2,5 nie przejdzie przez nakrętkę"
+for (_hy, _hz), _d in _ir_wall_holes[:-1]:
+    assert (math.dist((_hy, _hz), (_ir_rx[1], _ir_rx[2]))
+            >= (ir_window_d[1] + _d) / 2 + 1.5), "Okienko przy otworze na wkrętak"
 
 # Silnik i sprzęgło
 assert coupler_y0 >= 0.4, "Sprzęgło trze o czoło prowadnicy"
@@ -167,17 +225,22 @@ def add_motor_mount(base):
 
 
 def build_base():
-    # Szyjka płyty i tylny obrys pochodzą z v8; poszerzenie tylko nad obudową.
-    neck_end = m.y_rear - m.lug_length
+    # Szyjka płyty i tylny obrys pochodzą z v8; poszerzenie nad obudową i nad
+    # tunelem IR. Wycięcie nad wiązką D5: płyta nad płytką IR zaczyna się
+    # od ir_roof_y0, nad ścianą zewnętrzną tunelu już od końca szyjki.
     outline = [(m.jaw_left_x, -m.clamp_length), (m.neck_half, -m.clamp_length),
-               (m.neck_half, neck_end), (xr, neck_end), (xr, front),
+               (m.neck_half, neck_end), (xr, neck_end), (xr, ir_roof_y0),
+               (ir_notch_x1, ir_roof_y0), (ir_notch_x1, neck_end),
+               (ir_wall_x1, neck_end), (ir_wall_x1, front),
                (xl, front), (xl, shoulder), (-xr, shoulder), (-xr, neck_end),
                (-m.neck_half, neck_end), (-m.neck_half, 0), (m.jaw_left_x, 0)]
     plate = cq.Workplane("XY").polyline(outline).close().extrude(m.base_plate)
-    base = m.add_arca_mount(plate.edges("|Z").fillet(2), lock_hole,
-                            lock_nut_flats, lock_nut_thickness)
+    # Dach tunelu: spód podniesiony nad górnym narożnikiem płytki IR.
+    plate = plate.edges("|Z").fillet(2).cut(
+        block(xr, ir_wall_x0, ir_roof_y0 - 3, front + 1, -1, ir_roof_z0))
+    base = m.add_arca_mount(plate, lock_hole, lock_nut_flats, lock_nut_thickness)
     base = add_motor_mount(base)
-    for x, y in base_mounts:
+    for x, y in base_mounts + ir_base_screws:
         base = base.cut(cyl_z(x, y, -1, m.base_plate + 1, m.lug_screw_hole))
         base = base.cut(cyl_z(x, y, m.base_plate - pan_recess[1], m.base_plate + 1,
                               pan_recess[0]))
@@ -201,6 +264,41 @@ def lid_nut_slot(x, z):
                  lid_in - nut_skin, z0, z1)
 
 
+def ir_tunnel():
+    """Ściany obudowy płytki IR (korpus): zewnętrzna, pogrubiona pod śruby M3
+    do bazy, i dno z klinem u nasady — profil od tyłu korpusu do czoła pokrywy."""
+    zb = ir_floor_z - wall
+    pts = [(xr - 0.1, zb - ir_root_gusset), (xr, zb - ir_root_gusset),
+           (xr + ir_root_gusset, zb), (ir_wall_x1, zb), (ir_wall_x1, 0), (ir_wall_x0, 0),
+           (ir_wall_x0, ir_floor_z), (xr - 0.1, ir_floor_z)]
+    return (cq.Workplane("XZ", origin=(0, front, 0)).polyline(pts).close()
+            .extrude(front - rear).edges("|Y and >X").edges("<Z").fillet(3.0))
+
+
+def ir_nut_slot(x, y):
+    """Kieszeń nakrętki M3 śruby tunel ↔ baza, wsuwanej od środka tunelu w X."""
+    f = nut_pocket_flats / 2
+    return block(ir_wall_x0 - 1.0, x + nut_corner, y - f, y + f,
+                 -nut_skin - nut_pocket_height, -nut_skin)
+
+
+def hex_x(y, z, x0, x1, flats):
+    """Sześciokąt wzdłuż X, płaskie boki prostopadłe do Y (w druku korpusu
+    strop gniazda to krótki most)."""
+    r = flats / math.sqrt(3)
+    pts = [(y + r * math.cos(math.radians(a)), z + r * math.sin(math.radians(a)))
+           for a in range(30, 360, 60)]
+    return cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(pts).close().extrude(x1 - x0)
+
+
+def ir_window():
+    """Okienko odbiornika IR w ścianie tunelu, rozszerzane na zewnątrz."""
+    d0, d1 = ir_window_d
+    x0, x1 = ir_wall_x0 - 0.1, ir_wall_x1 + 0.1
+    return cq.Workplane().add(cq.Solid.makeCone(
+        d0 / 2, d1 / 2, x1 - x0, cq.Vector(x0, _ir_rx[1], _ir_rx[2]), cq.Vector(1, 0, 0)))
+
+
 def build_box():
     # Dolna część sięga pod sprzęgło; nad stropem boki zaczynają się dopiero
     # przy shoulder. U otwarte ku górze pozwala założyć obudowę od dołu.
@@ -215,12 +313,6 @@ def build_box():
         # Łącznik dochodzi do lica ściany, ale nie wystaje poza obrys.
         box = box.union(block(x - pad_half, x + pad_half, max(y - pad_half, shoulder),
                               y + pad_half, -pilot_depth - 1.5, 0))
-    # Korpus drukowany tylną ścianą na stole: w szczelinie między bliskimi
-    # łącznikami (przy IR) nie zmieściłaby się podpora, więc łączymy je w blok.
-    for (xa, ya), (xb, yb) in itertools.combinations(base_mounts, 2):
-        if xa == xb and abs(yb - ya) < 2 * pad_half + pad_merge_gap:
-            box = box.union(block(xa - pad_half, xa + pad_half, min(ya, yb),
-                                  max(ya, yb), -pilot_depth - 1.5, 0))
     for x, y in base_mounts:
         box = box.cut(cyl_z(x, y, -pilot_depth, 1, m.lug_screw_hole))
         box = box.cut(base_nut_slot(x, y))
@@ -243,18 +335,38 @@ def build_box():
     box = box.cut(block(usb_x - uw/2, usb_x + uw/2, usb_y - uh/2, usb_y + uh/2,
                         bottom - 1, floor + 1, 1.0))
     box = box.cut(cyl_x(dc_y, dc_z, xl - 1, left + 1, m.dc_panel_hole))
+
+    # Obudowa boczna IR: ściany tunelu (przy pokrywie tylko poza jej obrysem),
+    # śruby M3 do bazy, okienko odbiornika.
+    box = box.union(ir_tunnel()).cut(block(xl - 1, xr, lid_in, front + 1, bottom - 1, 1))
+    for x, y in ir_base_screws:
+        box = box.cut(cyl_z(x, y, -pilot_depth, 1, m.lug_screw_hole))
+        box = box.cut(ir_nut_slot(x, y))
+    box = box.cut(ir_window())
+    # Słupki płytki okrągłe: korpus drukowany tyłem na stole, więc łza
+    # (skos pod spodem przy druku dnem na stole) jest zbędna.
     for pts, d in ((m.pcb_holes, m.ir_standoff_diameter), (m.pcb_rest_pads, m.ir_rest_pad_diameter)):
         for px, py in pts:
             _, y, z = m.pcb_point(px, py, 0)
-            box = box.union(m.boss_x(y, z, xr - 0.2, xr + m.ir_standoff, d,
-                                     xr + m.ir_standoff - 0.5))
+            box = box.union(cyl_x(y, z, xr - 0.2, xr + m.ir_standoff, d))
+    depth = ir_nut_pocket[1]
     for px, py in m.pcb_holes:
         _, y, z = m.pcb_point(px, py, 0)
-        # Wybranie w poprzecznym uskoku od środka: miejsce na łeb i klucz,
-        # bez pogłębiania ścianki nośnej pod tuleją.
-        box = box.cut(cyl_x(y, z, m.motor_wall_half - 1, right,
-                            m.ir_screw_head_diameter + 1.0))
+        # Śruba M2,5 wkręcana z zewnątrz przez otwór w ścianie tunelu;
+        # nakrętka w gnieździe przy licu wewnętrznym, wsuwana od środka
+        # (kanał przechodzi przez poprzeczny uskok).
+        box = box.union(cyl_x(y, z, right - depth, right + 0.1, ir_nut_boss)
+                        .cut(block(right - depth - 1, right + 1, y - 5, y + 5, 0, 5)))
+        box = box.cut(hex_x(y, z, m.motor_wall_half - 1, right, ir_nut_pocket[0]))
         box = box.cut(cyl_x(y, z, right - 1, xr + m.ir_standoff + 1, m.ir_screw_hole))
+        box = box.cut(cyl_x(y, z, ir_wall_x0 - 1, ir_wall_x1 + 1, ir_driver_hole))
+        r = ir_driver_hole / 2
+        if z + r > -2.5:
+            # Nad otworem zostałby mostek < 1 mm: otwieramy go do góry
+            # (szczelinę zamyka płyta bazy); od +Y skos 45° — strop w druku.
+            box = box.cut(cq.Workplane("YZ", origin=(ir_wall_x0 - 1, 0, 0))
+                          .polyline([(y - r, z), (y + r, z), (y + r + 1 - z, 1), (y - r, 1)])
+                          .close().extrude(ir_wall_x1 - ir_wall_x0 + 2))
     return box.cut(cyl_x(ir_cable_y, ir_cable_z, right - 1, xr + 1, m.ir_cable_hole))
 
 
@@ -317,14 +429,15 @@ def dummy_mount_screws():
     """Łby soczewkowe M3 (baza w wybraniu, Arduino z tyłu, pokrywa z przodu)
     i nakrętki M3 w kieszeniach łączników (jako walce Ø = rozwartość klucza)."""
     d, h = pan_head_m3
+    base_screws = base_mounts + ir_base_screws
     parts = [cyl_z(x, y, m.base_plate - pan_recess[1], m.base_plate - pan_recess[1] + h, d)
-             for x, y in base_mounts]
+             for x, y in base_screws]
     parts += [cyl_y(x, z, rear - h, rear, d)
               for i, (x, z) in enumerate(ard_holes) if i != m.arduino_peg_hole]
     parts += [cyl_y(x, z, front, front + h, d)
               for x, z in uln_holes + buck_holes + lid_mounts]
     parts += [cyl_z(x, y, -nut_skin - nut_height - 0.15, -nut_skin - 0.15, nut_flats)
-              for x, y in base_mounts]
+              for x, y in base_screws]
     parts += [cyl_y(x, z, lid_in - nut_skin - nut_height - 0.15, lid_in - nut_skin - 0.15,
                     nut_flats) for x, z in lid_mounts]
     out = parts[0]
@@ -342,6 +455,30 @@ def dummy_lock_screw():
     return (cyl_x(y, z, tip - 20.0, tip, 5.0)
             .union(cyl_x(y, z, tip - 20.0 - 3.9, tip - 20.0, 10.0))
             .union(cyl_x(y, z, nut_x - 2.0, nut_x + 2.0, 8.0)))
+
+
+def dummy_ir_pcb():
+    """Płytka IR na prawej ścianie (z przodu łby śrub, nie nakrętki)."""
+    return m.dummy_ir_pcb(nuts=False).translate((ir_dx, 0, 0))
+
+
+def dummy_ir_screws():
+    """Śruby M2,5 × 12 wkręcane z zewnątrz: łby soczewkowe na przodzie płytki,
+    trzpienie, nakrętki nylonowe w gniazdach wewnątrz korpusu (walce
+    Ø = rozwartość klucza)."""
+    d, h = pan_head_m25
+    out = None
+    for px, py in m.pcb_holes:
+        _, y, z = m.pcb_point(px, py, 0.0)
+        s = (cyl_x(y, z, ir_front_x, ir_front_x + h, d)
+             .union(cyl_x(y, z, ir_front_x - m.ir_screw_length, ir_front_x, 2.5))
+             .union(cyl_x(y, z, right - m.ir_nut_height, right, 5.0)))
+        out = s if out is None else out.union(s)
+    return out
+
+
+def dummy_ir_beam():
+    return m.dummy_ir_beam().translate((ir_dx, 0, 0))
 
 
 def dummy_motor_screws():

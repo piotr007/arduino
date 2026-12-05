@@ -72,6 +72,7 @@ $PY naped_przedni/pokrywa_elektroniki.py             # v9: zdejmowana pokrywa z 
 $PY naped_przedni/zlozenie_podglad.py                # v9: trzy bryły, kolizje (w tym wtyki i wiązka), kąty IR; bez STL
 $PY naped_przedni/szkice/widoki_v8.py                # przekroje złożenia → szkice/widoki_v8.png
 $PY naped_przedni/szkice/widok_silnika_v9.py         # v9: przekroje mocowania silnika (wałek w sprzęgle, uszy) → szkice/widok_silnika_v9.png
+$PY naped_przedni/szkice/widok_sruby_v9.py           # v9: kieszenie nakrętek, wybrania łbów, blokada M5 → szkice/widok_sruby_v9.png
 $PY naped_przedni/szkice/szkic_wariantow.py          # szkice wariantów układu → szkice/wariant1.png, wariant2.png
 $PY naped_przedni/szkice/szkic_wariantu3.py          # wariant 3 „siodło”, opisy EN → szkice/wariant3.png
 $PY naped_przedni/szkice/szkic_wariantu4.py          # wariant 4 „L”, opisy EN → szkice/wariant4.png

@@ -30,6 +30,6 @@ W CQ-Editorze skrypty pokazują model przez `show_object`. Układ v9 jest w `nap
 ## Wspólne założenia
 
 - Model jest w orientacji druku: to, co leży na Z = 0, kładziesz na stole.
-- W korpusie v9 sprawdź potrzebę podpór pod uskokiem i gniazdami wkrętów; pozostałe części zespołu drukuj płaskim licem na stole.
+- Korpus v9 drukuj na płasko, tylną ścianą na stole (podpory pod stropem uskoku i pod łącznikami śrub); pozostałe części zespołu drukuj płaskim licem na stole.
 - Luz pasowania z poprzednich projektów (PLA, `../cadquery_models/printer_fit_calibration.md`): 0,2 mm łącznie dla przesuwnej pokrywki. Dla profilu Arca luz dobierze tester.
 - Wymiary z niepewnych źródeł są oznaczone w README jako **zmierz**.

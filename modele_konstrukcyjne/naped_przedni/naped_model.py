@@ -603,8 +603,10 @@ def build_base():
     return base
 
 
-def add_arca_mount(base):
-    """Sprawdzone w v8 szczęki, blokada i palce oporowe na zadanej płycie."""
+def add_arca_mount(base, lock_hole=lock_screw_hole, lock_flats=lock_nut_flats,
+                   lock_thickness=lock_nut_thickness):
+    """Sprawdzone w v8 szczęki, blokada i palce oporowe na zadanej płycie.
+    Domyślnie blokada M4 jak w v8; inna śruba przez lock_* (otwór, nakrętka)."""
     # Szczęki pod płytą, rowek Arca otwarty od tyłu (wsuwanie od przodu
     # prowadnicy), palce oporowe o czoło prowadnicy po bokach sprzęgła.
     # Bez zakładki w Z: zaokrąglenia r2 szczęk i płyty pokrywałyby się
@@ -622,14 +624,14 @@ def add_arca_mount(base):
     )
     base = base.cut(slot)
 
-    # Blokada Arca: M4 w lewej szczęce, kieszeń nakrętki od dołu szczęki.
+    # Blokada Arca w lewej szczęce, kieszeń nakrętki od dołu szczęki.
     base = base.cut(cyl_x(lock_screw_y, lock_screw_z, jaw_left_x - 1.0,
-                          -slot_half + 1.0, lock_screw_hole))
-    nut_corner = lock_nut_flats / math.cos(math.radians(30))
+                          -slot_half + 1.0, lock_hole))
+    nut_corner = lock_flats / math.cos(math.radians(30))
     nut_x = (jaw_left_x - slot_half) / 2
     return base.cut(block(
-        nut_x - lock_nut_thickness / 2, nut_x + lock_nut_thickness / 2,
-        lock_screw_y - lock_nut_flats / 2, lock_screw_y + lock_nut_flats / 2,
+        nut_x - lock_thickness / 2, nut_x + lock_thickness / 2,
+        lock_screw_y - lock_flats / 2, lock_screw_y + lock_flats / 2,
         -jaw_depth - 1.0, lock_screw_z + nut_corner / 2 + 0.2,
     ))
 

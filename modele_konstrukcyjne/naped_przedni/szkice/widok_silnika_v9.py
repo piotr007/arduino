@@ -86,40 +86,45 @@ Y_MARKS = [(0.0, "czoło prowadnicy 0"),
            (v9.motor_face_y, f"uszy {v9.motor_face_y:.1f}"),
            (v9.wall_y1, f"ściana {v9.wall_y0:.0f}…{v9.wall_y1:.0f}")]
 
-fig = plt.figure(figsize=(16, 11))
-gs = fig.add_gridspec(2, 3)
+def main():
+    fig = plt.figure(figsize=(16, 11))
+    gs = fig.add_gridspec(2, 3)
 
-ax = fig.add_subplot(gs[0, :2])
-draw(ax, "x", 0.0, "Z boku, przekrój X = 0 (oś śruby i wałka)",
-     (-20, 62), (-40, 8), "Y [mm]  (→ obiektyw)", "Z [mm]")
-mark_y(ax, Y_MARKS, 7, -39)
+    ax = fig.add_subplot(gs[0, :2])
+    draw(ax, "x", 0.0, "Z boku, przekrój X = 0 (oś śruby i wałka)",
+         (-20, 62), (-40, 8), "Y [mm]  (→ obiektyw)", "Z [mm]")
+    mark_y(ax, Y_MARKS, 7, -39)
 
-ax = fig.add_subplot(gs[0, 2])
-draw(ax, "x", v9.ear_x, f"X = {v9.ear_x:.1f}: śruba ucha\n(łeb ← ucho | noga | nakrętka → uskok)",
-     (15, 50), (-30, 6), "Y [mm]", "Z [mm]")
+    ax = fig.add_subplot(gs[0, 2])
+    draw(ax, "x", v9.ear_x, f"X = {v9.ear_x:.1f}: śruba ucha\n(łeb ← ucho | noga | nakrętka → uskok)",
+         (15, 50), (-30, 6), "Y [mm]", "Z [mm]")
 
-ax = fig.add_subplot(gs[1, 0])
-draw(ax, "z", v9.m.motor_body_z + 1.0,
-     f"Z góry, przekrój Z = {v9.m.motor_body_z + 1.0:.0f} (śruby uszu)",
-     (-5, 50), (-30, 30), "Y [mm]", "X [mm]")
-mark_y(ax, Y_MARKS[1:], -29, 29)
+    ax = fig.add_subplot(gs[1, 0])
+    draw(ax, "z", v9.m.motor_body_z + 1.0,
+         f"Z góry, przekrój Z = {v9.m.motor_body_z + 1.0:.0f} (śruby uszu)",
+         (-5, 50), (-30, 30), "Y [mm]", "X [mm]")
+    mark_y(ax, Y_MARKS[1:], -29, 29)
 
-ax = fig.add_subplot(gs[1, 1])
-draw(ax, "y", (v9.wall_y0 + v9.wall_y1) / 2,
-     f"Y = {(v9.wall_y0 + v9.wall_y1) / 2:.0f}: nogi ściany, korpus w wycięciu U\n"
-     "(patrząc od obiektywu)", (-30, 30), (-40, 8), "X [mm]", "Z [mm]")
+    ax = fig.add_subplot(gs[1, 1])
+    draw(ax, "y", (v9.wall_y0 + v9.wall_y1) / 2,
+         f"Y = {(v9.wall_y0 + v9.wall_y1) / 2:.0f}: nogi ściany, korpus w wycięciu U\n"
+         "(patrząc od obiektywu)", (-30, 30), (-40, 8), "X [mm]", "Z [mm]")
 
-ax = fig.add_subplot(gs[1, 2])
-y_nut = v9.wall_y1 + v9.nut_height / 2
-draw(ax, "y", y_nut, f"Y = {y_nut:.1f}: nakrętki przy uskokach",
-     (-30, 30), (-40, 8), "X [mm]", "Z [mm]")
+    ax = fig.add_subplot(gs[1, 2])
+    y_nut = v9.wall_y1 + v9.nut_height / 2
+    draw(ax, "y", y_nut, f"Y = {y_nut:.1f}: nakrętki przy uskokach",
+         (-30, 30), (-40, 8), "X [mm]", "Z [mm]")
 
-fig.suptitle(
-    f"Napęd v9 — silnik wpuszczony w ścianę: wałek w sprzęgle "
-    f"{v9.coupler_y1 - v9.shaft_tip_y:.1f} mm, czop śruby "
-    f"{nm.screw_stub - v9.coupler_y0:.1f} mm, luz osiowy "
-    f"{v9.coupler_play / 2:.1f} + {v9.coupler_play / 2:.1f} mm",
-    fontsize=12, weight="bold")
-fig.tight_layout(rect=(0, 0, 1, 0.96))
-fig.savefig(HERE / "widok_silnika_v9.png", dpi=100)
-print(HERE / "widok_silnika_v9.png")
+    fig.suptitle(
+        f"Napęd v9 — silnik wpuszczony w ścianę: wałek w sprzęgle "
+        f"{v9.coupler_y1 - v9.shaft_tip_y:.1f} mm, czop śruby "
+        f"{nm.screw_stub - v9.coupler_y0:.1f} mm, luz osiowy "
+        f"{v9.coupler_play / 2:.1f} + {v9.coupler_play / 2:.1f} mm",
+        fontsize=12, weight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.96))
+    fig.savefig(HERE / "widok_silnika_v9.png", dpi=100)
+    print(HERE / "widok_silnika_v9.png")
+
+
+if __name__ == "__main__":
+    main()

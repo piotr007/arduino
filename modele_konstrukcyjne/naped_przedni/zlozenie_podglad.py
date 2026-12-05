@@ -38,6 +38,8 @@ dummies = {
     "sprzeglo": v9.dummy_coupler(),
     "silnik": v9.dummy_motor(),
     "sruby_silnika": v9.dummy_motor_screws(),
+    "sruby_montazowe": v9.dummy_mount_screws(),
+    "blokada_arca_m5": v9.dummy_lock_screw(),
     "arduino": v9.dummy_arduino(),
     "uln2003": v9.dummy_uln(),
     "plytka_ir": nm.dummy_ir_pcb().translate((v9.ir_dx, 0, 0)),
@@ -52,7 +54,7 @@ dummies = {
 display_only = {"czujniki_aparatow": nm.dummy_camera_sensors()}
 # Atrapy sprawdzane także z innymi atrapami (reszta nachodzi celowo,
 # np. sprzęgło na czopie i wałku).
-checked_dummies = {"zacisk_glowicy", "sruby_silnika", "uln2003",
+checked_dummies = {"zacisk_glowicy", "sruby_silnika", "sruby_montazowe", "uln2003",
                    "plytka_ir", "sruby_ir", "os_ir", "przetwornica",
                    "nakretki_przetwornicy", "gniazdo_dc", "wtyki_dupont",
                    "miejsce_na_wiazke", "arduino"}

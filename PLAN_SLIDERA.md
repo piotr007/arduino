@@ -155,6 +155,12 @@ Modele CadQuery i ich założenia: [modele_konstrukcyjne](modele_konstrukcyjne/R
   - Uskok korpusu obudowy przesunięty do Y 23,6 (1 mm do czoła silnika), luz sprzęgło ↔ zacisk głowicy 0,75 mm.
   - Szczęki Arca bez zmian (`add_arca_mount`); ściana v8 zostaje w `naped_model.py` do odtworzenia v8. Podgląd: [`szkice/widok_silnika_v9.png`](modele_konstrukcyjne/naped_przedni/szkice/widok_silnika_v9.png). Nowe STL: `*_v9_20261204_1806*.stl`.
   - Do sprawdzenia na wydruku: grubość uszu (przyjęto 1 mm), luz nakrętki przy uskoku (0,25 mm), dostęp kluczem do łbów po założeniu na prowadnicę.
+- **Śruby nylonowe i blokada M5 (decyzja 2026-12-05, v9).** Wszędzie nylonowe śruby krzyżowe z łbem soczewkowym (DIN 7985 / ISO 7045) — [lista](modele_konstrukcyjne/naped_przedni/SRUBY.md): 11 × M3 × 10, 7 × M3 × 12, 2 × M3 × 8, 2 × M2,5 × 12, 1 × M5 × 20, nakrętki do każdej.
+  - Pogłębienia stożkowe usunięte; w płycie bazy wybrania Ø6,6 × 2,7, łby nie wystają ponad płytę. Łby Arduino wystają 2,4 mm z tylnej ściany (do zacisku głowicy zostaje 3,1 mm).
+  - Nylon nie wkręci się w PLA, więc łączniki korpusu (baza ↔ korpus, pokrywa ↔ korpus) mają kieszenie na nakrętki M3 (wybór użytkownika zamiast wtopek i gwintu w PLA).
+  - Blokada Arca M5 × 20, bo M4 dłuższych niż 15 mm brak. Kieszeń nakrętki M5 zostawia 1 mm materiału pod górą płyty. Parametry blokady przekazywane do `add_arca_mount`; sprawdzona geometria szczęk bez zmian, v8 zachowuje M4.
+  - Wkręcanie uszu silnika po nasunięciu na prowadnicę wymaga krótkiego wkrętaka kątowego PH1 (ok. 24 mm między czołem prowadnicy a łbem). Podgląd: [`szkice/widok_sruby_v9.png`](modele_konstrukcyjne/naped_przedni/szkice/widok_sruby_v9.png). STL: `*_v9_20261205_1601*.stl`.
+  - Korpus drukowany na płasko, tylną ścianą na stole (decyzja 2026-12-05). Dwa prawe łączniki bazy przy IR połączone w jeden blok, bo w szczelinie 1,1 mm nie zmieściłaby się podpora (`pad_merge_gap` = 5 mm). STL korpusu: `obudowa_elektroniki_v9_20261205_161537.stl`.
 
 ## 3. Od obrotu do serii zdjęć
 

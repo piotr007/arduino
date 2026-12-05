@@ -165,18 +165,22 @@ Mam prośbę, aby wszystkie skrypty pomocnicze i inne elementy jakie generujesz 
 Chodzi o to, aby projekt był bardziej przenośny bo na różnych kompurterach przeprowadzam kolejne etapy prac.
 
 
+ - - -
 
 
+Chciałbym zastosowac do montażu wszędzie nylonowe śruby krzyżowe z łbem soczewkowym.
+
+Zmieńmy śrubę M4 na M5 do blokady arca swiss bo nie mam takiej o długości więcej niż 15mm. M5 mam w długości 20mm.
 
 
+  - -
 
+W obudowie elektroniki znajdują się dwa mocowania śrubowe bardzo blisko siebie. Ponieważ obudowę będę drukował na płasko aby zminimalizowa support ich odległość jest zbyt mała aby suport się zmieścił i moglibyśmy je połączyć niewlując przerwę. Wtedy przy druku w poziomie support będzie zbędny. Chodz o te mocowania od strony nadajnika IR.
 
+- - -
 
-
-
-
-
-
+Zastanawiam się jeszcze na niewielką, niepełną zabudową nadajnika IR.
+Chodzi o mechaniczną osłonę ponieważ najnik jest na brzegu i łatwo będzie uderzyć w niego.
 
 
 

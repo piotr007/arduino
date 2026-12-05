@@ -1,10 +1,11 @@
 """Napęd v9, wariant 4b. Współrzędne montażowe w mm, jak w naped_model (v8)."""
+import itertools
 import math
 
 import cadquery as cq
 
 import naped_model as m
-from naped_model import block, countersink, cyl_x, cyl_y, cyl_z
+from naped_model import block, cyl_x, cyl_y, cyl_z
 
 
 wall = m.wall
@@ -21,7 +22,17 @@ motor_hole_clear = 0.5          # korpus ↔ wycięcie U, na stronę
 motor_face_clear = 1.0          # czoło silnika ↔ strop uskoku obudowy (Y)
 nut_flats, nut_height = 5.5, 2.4                 # nakrętki M3 uszu
 nut_stop_clear = 0.25           # nakrętka ↔ uskok, który blokuje jej obrót
-ear_screw_head = (5.5, 3.0)     # łeb walcowy M3 (DIN 912): średnica, wysokość
+
+# Śruby montażowe (2026-12-05): wszędzie nylonowe, krzyżowe, łeb soczewkowy
+# (DIN 7985 / ISO 7045), bez pogłębień stożkowych.
+pan_head_m3 = (6.0, 2.4)        # średnica, wysokość łba M3
+pan_head_m25 = (5.0, 2.0)
+pan_recess = (6.6, 2.7)         # wybranie pod łeb M3 w płycie bazy
+ear_screw_head = pan_head_m3
+lock_hole, lock_nut_flats, lock_nut_thickness = 5.5, 8.3, 4.5   # blokada Arca M5 × 20
+nut_pocket_flats = nut_flats + 0.2      # kieszeń nakrętki M3 w łączniku
+nut_pocket_height = nut_height + 0.3
+nut_skin = 2.8                  # materiał łącznika między licem a nakrętką
 
 motor_face_y = m.motor_boss_height + m.coupler_length + coupler_play
 wall_y0 = motor_face_y + m.motor_ear_thickness   # lico ściany od strony sprzęgła
@@ -71,13 +82,19 @@ dc_y, dc_z = 44.0, -50.0
 ir_dx = xr - m.w2
 ir_cable_y, ir_cable_z = lid_in - 7.0, -35.0
 
-# Wkręty do PLA: osobne osie mocowania bazy (Z) i pokrywy (Y).
-base_mounts = [(x, y) for x in (left + 2, right - 2)
-               for y in (shoulder + 3.6, lid_in - 5)]
-lid_mounts = [(x, z) for x in (left + 1.5, right - 1.5)
+# Łączniki M3 z kieszenią na nakrętkę: osobne osie mocowania bazy (Z)
+# i pokrywy (Y). Nakrętki bazy wsuwane od środka korpusu w X, pokrywy w Z
+# (od strony z dala od narożnika). Prawy przedni łącznik bazy stoi za
+# wybraniami na łby śrub IR.
+base_mounts = [(left + 3.5, shoulder + wall + 3.5), (left + 3.5, lid_in - 5),
+               (right - 3.5, 41.0), (right - 3.5, lid_in - 5)]
+lid_mounts = [(x, z) for x in (left + 2.0, right - 2.0)
               for z in (-22.0, floor + 5.0)]
-pad_half = 3.5
-pilot_depth = 8.5
+pad_half = 4.5
+pad_merge_gap = 5.0             # węższą szczelinę między łącznikami bazy wypełniamy
+lid_pad_half_x = 3.95
+pilot_depth = 8.5               # głębokość przelotu w łączniku
+nut_corner = nut_pocket_flats / math.sqrt(3)
 
 assert rear - (m.tripod_front_y + m.tripod_clamp_overhang) >= 5.0
 assert ard_z + m.arduino_length < ceiling - wall
@@ -88,6 +105,20 @@ assert front_back < lid_in and lid_in > motor_body_y1 + 3
 assert plug_end < lid_in - pilot_depth
 assert power_x + plug_half < uln_l and ard_z + 37.85 - plug_half > buck_top + 2
 assert left + m.dc_panel_depth < uln_l
+
+# Śruby i nakrętki montażowe
+assert left + 3.5 - nut_corner - xl >= 2.0, "Kieszeń nakrętki bazy przy licu ściany"
+assert xr - (right - 2.0 + nut_pocket_flats / 2) >= 1.4, "Kieszeń nakrętki pokrywy przy licu"
+assert right - 2.0 - lid_pad_half_x >= front_board_r + 0.5, "Łącznik pokrywy przy płytkach"
+assert nut_skin + nut_pocket_height + 1.0 <= pilot_depth
+assert m.base_plate - pan_recess[1] >= 2.0, "Za cienka płyta pod łbem"
+assert pan_recess[1] >= pan_head_m3[1] + 0.2
+assert (m.lock_screw_z + lock_nut_flats / math.sqrt(3) + 0.2
+        <= m.base_plate - 0.8), "Kieszeń nakrętki M5 przy górze płyty"
+assert ((m.jaw_left_x - m.slot_half) / 2 + lock_nut_thickness / 2 + 1.0
+        <= -m.slot_half), "Kieszeń nakrętki M5 przy rowku"
+assert rear - pan_head_m3[1] - (m.tripod_front_y + m.tripod_clamp_overhang) >= 2.5, (
+    "Łby śrub Arduino przy zacisku głowicy")
 
 # Silnik i sprzęgło
 assert coupler_y0 >= 0.4, "Sprzęgło trze o czoło prowadnicy"
@@ -143,11 +174,31 @@ def build_base():
                (xl, front), (xl, shoulder), (-xr, shoulder), (-xr, neck_end),
                (-m.neck_half, neck_end), (-m.neck_half, 0), (m.jaw_left_x, 0)]
     plate = cq.Workplane("XY").polyline(outline).close().extrude(m.base_plate)
-    base = add_motor_mount(m.add_arca_mount(plate.edges("|Z").fillet(2)))
+    base = m.add_arca_mount(plate.edges("|Z").fillet(2), lock_hole,
+                            lock_nut_flats, lock_nut_thickness)
+    base = add_motor_mount(base)
     for x, y in base_mounts:
         base = base.cut(cyl_z(x, y, -1, m.base_plate + 1, m.lug_screw_hole))
-        base = base.cut(countersink(x, y, m.base_plate, (0, 0, -1)))
+        base = base.cut(cyl_z(x, y, m.base_plate - pan_recess[1], m.base_plate + 1,
+                              pan_recess[0]))
     return base
+
+
+def base_nut_slot(x, y):
+    """Kieszeń nakrętki łącznika bazy, wsuwanej od środka korpusu wzdłuż X."""
+    s = 1 if x < 0 else -1
+    x0, x1 = sorted((x - s * nut_corner, x + s * (pad_half + 1.0)))
+    f = nut_pocket_flats / 2
+    return block(x0, x1, y - f, y + f, -nut_skin - nut_pocket_height, -nut_skin)
+
+
+def lid_nut_slot(x, z):
+    """Kieszeń nakrętki łącznika pokrywy, wsuwanej w Z od strony środka."""
+    s = 1 if z < (ceiling + floor) / 2 else -1   # dolne: od góry, górne: od dołu
+    z0, z1 = sorted((z - s * nut_corner, z + s * (pad_half + 1.0)))
+    f = nut_pocket_flats / 2
+    return block(x - f, x + f, lid_in - nut_skin - nut_pocket_height,
+                 lid_in - nut_skin, z0, z1)
 
 
 def build_box():
@@ -162,13 +213,23 @@ def build_box():
 
     for x, y in base_mounts:
         # Łącznik dochodzi do lica ściany, ale nie wystaje poza obrys.
-        box = box.union(block(x - pad_half, x + pad_half, y - pad_half, y + pad_half,
-                              -pilot_depth - 1.5, 0))
-        box = box.cut(cyl_z(x, y, -pilot_depth, 1, m.lug_pilot))
+        box = box.union(block(x - pad_half, x + pad_half, max(y - pad_half, shoulder),
+                              y + pad_half, -pilot_depth - 1.5, 0))
+    # Korpus drukowany tylną ścianą na stole: w szczelinie między bliskimi
+    # łącznikami (przy IR) nie zmieściłaby się podpora, więc łączymy je w blok.
+    for (xa, ya), (xb, yb) in itertools.combinations(base_mounts, 2):
+        if xa == xb and abs(yb - ya) < 2 * pad_half + pad_merge_gap:
+            box = box.union(block(xa - pad_half, xa + pad_half, min(ya, yb),
+                                  max(ya, yb), -pilot_depth - 1.5, 0))
+    for x, y in base_mounts:
+        box = box.cut(cyl_z(x, y, -pilot_depth, 1, m.lug_screw_hole))
+        box = box.cut(base_nut_slot(x, y))
     for x, z in lid_mounts:
-        box = box.union(block(x - pad_half, x + pad_half, lid_in - pilot_depth - 1.5,
+        box = box.union(block(x - lid_pad_half_x, x + lid_pad_half_x,
+                              lid_in - pilot_depth - 1.5,
                               lid_in, z - pad_half, z + pad_half))
-        box = box.cut(cyl_y(x, z, lid_in - pilot_depth, lid_in + 1, m.lug_pilot))
+        box = box.cut(cyl_y(x, z, lid_in - pilot_depth, lid_in + 1, m.lug_screw_hole))
+        box = box.cut(lid_nut_slot(x, z))
 
     for i, (x, z) in enumerate(ard_holes):
         box = box.union(cyl_y(x, z, rear_in - 0.1, ard_back, m.standoff_diameter))
@@ -177,7 +238,6 @@ def build_box():
                                   m.peg_diameter).faces(">Y").chamfer(0.4))
         else:
             box = box.cut(cyl_y(x, z, rear - 1, ard_back + 1, m.standoff_hole))
-            box = box.cut(countersink(x, rear, z, (0, 1, 0)))
 
     uw, uh = m.usb_opening
     box = box.cut(block(usb_x - uw/2, usb_x + uw/2, usb_y - uh/2, usb_y + uh/2,
@@ -203,10 +263,8 @@ def build_lid():
     for x, z in uln_holes + buck_holes:
         lid = lid.union(cyl_y(x, z, front_back, lid_in + 0.1, m.buck_post_diameter))
         lid = lid.cut(cyl_y(x, z, front_back - 1, front + 1, m.standoff_hole))
-        lid = lid.cut(countersink(x, front, z, (0, -1, 0)))
     for x, z in lid_mounts:
         lid = lid.cut(cyl_y(x, z, lid_in - 1, front + 1, m.lug_screw_hole))
-        lid = lid.cut(countersink(x, front, z, (0, -1, 0)))
     return lid
 
 
@@ -253,6 +311,37 @@ def dummy_coupler():
 
 def dummy_motor():
     return m.dummy_motor(motor_face_y)
+
+
+def dummy_mount_screws():
+    """Łby soczewkowe M3 (baza w wybraniu, Arduino z tyłu, pokrywa z przodu)
+    i nakrętki M3 w kieszeniach łączników (jako walce Ø = rozwartość klucza)."""
+    d, h = pan_head_m3
+    parts = [cyl_z(x, y, m.base_plate - pan_recess[1], m.base_plate - pan_recess[1] + h, d)
+             for x, y in base_mounts]
+    parts += [cyl_y(x, z, rear - h, rear, d)
+              for i, (x, z) in enumerate(ard_holes) if i != m.arduino_peg_hole]
+    parts += [cyl_y(x, z, front, front + h, d)
+              for x, z in uln_holes + buck_holes + lid_mounts]
+    parts += [cyl_z(x, y, -nut_skin - nut_height - 0.15, -nut_skin - 0.15, nut_flats)
+              for x, y in base_mounts]
+    parts += [cyl_y(x, z, lid_in - nut_skin - nut_height - 0.15, lid_in - nut_skin - 0.15,
+                    nut_flats) for x, z in lid_mounts]
+    out = parts[0]
+    for p in parts[1:]:
+        out = out.union(p)
+    return out
+
+
+def dummy_lock_screw():
+    """Blokada Arca M5 × 20 dociśnięta do jaskółki: łeb na zewnątrz lewej
+    szczęki, nakrętka w kieszeni."""
+    tip = -m.rail_width / 2 - 0.1
+    y, z = m.lock_screw_y, m.lock_screw_z
+    nut_x = (m.jaw_left_x - m.slot_half) / 2
+    return (cyl_x(y, z, tip - 20.0, tip, 5.0)
+            .union(cyl_x(y, z, tip - 20.0 - 3.9, tip - 20.0, 10.0))
+            .union(cyl_x(y, z, nut_x - 2.0, nut_x + 2.0, 8.0)))
 
 
 def dummy_motor_screws():

@@ -4,7 +4,7 @@
 
 Jeden zamknięty zespół na przednim końcu prowadnicy Koolehaoda W-200, od strony obiektywu:
 
-- płyta-pokrywa wsuwana na jaskółkę Arca (górę prowadnicy), blokowana śrubą M4,
+- płyta-pokrywa wsuwana na jaskółkę Arca (górę prowadnicy), blokowana śrubą M5 (v8: M4),
 - silnik 28BYJ-48 połączony sprzęgłem 5 × 4 mm z czopem śruby prowadnicy (przednią korbkę zdejmujemy),
 - Arduino UNO R4 WiFi na tylnej ścianie obudowy, ULN2003 i przetwornica 5 V na zdejmowanej pokrywie **pod silnikiem**,
 - nadajnik IR (Adafruit 5990) na zewnątrz prawej ściany obudowy, po stronie gripu aparatu.
@@ -28,12 +28,13 @@ Aparat, prowadnica i napęd przesuwają się razem. Nieruchome są tylko płytka
 | Skrypt | STL | Opis | Orientacja druku |
 |---|---|---|---|
 | `baza_napedu.py` | `baza_napedu_v9_*.stl` | sprawdzone szczęki i palce oporowe; ściana z silnikiem wpuszczonym (wycięcie U, uszy od strony sprzęgła); krótsza płyta bez słupków ULN | górą płyty na stole |
-| `obudowa_elektroniki.py` | `obudowa_elektroniki_v9_*.stl` | korpus ze słupkami Arduino z tyłu, USB-C w dnie, DC po lewej i IR po prawej | dnem na stole |
+| `obudowa_elektroniki.py` | `obudowa_elektroniki_v9_*.stl` | korpus ze słupkami Arduino z tyłu, USB-C w dnie, DC po lewej i IR po prawej | na płasko, tylną ścianą na stole |
 | `pokrywa_elektroniki.py` | `pokrywa_elektroniki_v9_*.stl` | demontowana od przodu wraz z ULN2003 i SBC-Buck02 | zewnętrznym licem na stole, słupki do góry |
 | `zlozenie_podglad.py` | — | podgląd całości z atrapami, kontrola kolizji i celowania IR | — |
 | `naped_v9.py` | — | układ 4b i geometria trzech części; korzysta z mechaniki i wymiarów podzespołów `naped_model.py` (modelu odniesienia v8) | — |
 | `szkice/widoki_v8.py` | `szkice/widoki_v8.png` | przekroje złożenia liczone z modelu | — |
 | `szkice/widok_silnika_v9.py` | `szkice/widok_silnika_v9.png` | przekroje mocowania silnika v9 (wałek w sprzęgle, śruby i nakrętki uszu) | — |
+| `szkice/widok_sruby_v9.py` | `szkice/widok_sruby_v9.png` | przekroje mocowań śrubowych v9 (kieszenie nakrętek, wybrania łbów, blokada M5) | — |
 | `szkice/szkic_wariantu3.py` | `szkice/wariant3.png` | szkic wariantu 3 „siodło” (elektronika płasko na prowadnicy i po bokach), opisy po angielsku | — |
 | `szkice/szkic_wariantu4.py` | `szkice/wariant4.png` | szkic wariantu 4 „L” (elektronika pionowo pod silnikiem, dwie warstwy płytek w poprzek prowadnicy), opisy po angielsku | — |
 | `szkice/szkic_wariantu4b.py` | `szkice/wariant4b.png` | szkic wariantu 4b „L” z prostymi wtykami Dupont (obudowa +8 mm w lewo, płytki przesunięte), opisy po angielsku | — |
@@ -49,6 +50,7 @@ $PY naped_przedni/pokrywa_elektroniki.py
 $PY naped_przedni/zlozenie_podglad.py      # kolizje + kąty IR, bez STL
 $PY naped_przedni/szkice/widoki_v8.py      # przekroje → szkice/widoki_v8.png
 $PY naped_przedni/szkice/widok_silnika_v9.py # silnik v9 → szkice/widok_silnika_v9.png
+$PY naped_przedni/szkice/widok_sruby_v9.py  # śruby v9 → szkice/widok_sruby_v9.png
 $PY naped_przedni/szkice/szkic_wariantu3.py  # wariant 3 → szkice/wariant3.png
 $PY naped_przedni/szkice/szkic_wariantu4.py  # wariant 4 → szkice/wariant4.png
 $PY naped_przedni/szkice/szkic_wariantu4b.py # wariant 4b → szkice/wariant4b.png
@@ -58,7 +60,7 @@ Pliki v7 (z usuniętym uchwytem IR) są w `archiwum_v7/`.
 
 ## Rozmieszczenie i przymiarka v9
 
-STL do pierwszej przymiarki (z silnikiem wpuszczonym, 2026-12-04): [baza](../stl/baza_napedu_v9_20261204_180621.stl), [korpus](../stl/obudowa_elektroniki_v9_20261204_180624.stl), [pokrywa](../stl/pokrywa_elektroniki_v9_20261204_180627.stl). Poprzednie (ściana silnika z v8): `*_v9_20261203_2157*.stl`.
+STL do pierwszej przymiarki (silnik wpuszczony, śruby nylonowe z nakrętkami, blokada M5; 2026-12-05): [baza](../stl/baza_napedu_v9_20261205_160158.stl), [korpus](../stl/obudowa_elektroniki_v9_20261205_161537.stl) (prawe łączniki bazy połączone), [pokrywa](../stl/pokrywa_elektroniki_v9_20261205_160204.stl). Poprzednie: `*_v9_20261204_1806*.stl` (wkręty do PLA, M4), `*_v9_20261203_2157*.stl` (ściana silnika z v8).
 
 ![Wariant 4b — rozmieszczenie płytek](szkice/wariant4b.png)
 
@@ -72,10 +74,10 @@ Arduino stoi elementami do przodu, USB-C w dół (otwór 13 × 8). Wtyki D3 i D8
 
 **Druk i montaż** ([śruby v9](SRUBY.md)):
 
-1. Bazę i pokrywę drukuj płaskim licem na stole. Korpus drukuj dnem na stole; w podglądzie warstw sprawdź podpory pod stropem uskoku i wystającymi gniazdami wkrętów. Można je usunąć przez otwarty przód.
-2. Wsuń silnik od dołu w wycięcie U ściany (uszy od strony sprzęgła). Włóż 2 × M3 × 8 od strony sprzęgła, nakrętki wsuń od dołu między korpus a uskoki i wstępnie dokręć w środku owali. Załóż sprzęgło do oporu na wałek, wsuń bazę do oporu na jaskółkę (sprzęgło nasuwa się na czop) i zablokuj M4. Sprawdź współosiowość, dokręć uszy (klucz imbusowy krótkim ramieniem między prowadnicą a łbem — ok. 24 mm) i sprawdź, czy śruby sprzęgła dociskają spłaszczenie wałka.
-3. Przed założeniem korpusu zamontuj IR, gniazdo DC i Arduino (3 śruby stożkowe od tyłu + kołek przy D8). Wepnij proste przewody. Nasuń korpus od dołu i przykręć czterema M3 × 12 od góry płyty.
-4. Na stole przykręć ULN i przetwornicę do przedniej pokrywy śrubami stożkowymi od zewnątrz. Zacisk skieruj w lewo i okabluj go **przed zamknięciem**. Podłącz silnik i ULN, ułóż wiązkę poza słupkami; wsuń pokrywę od przodu i przykręć czterema M3 × 10 do korpusu.
+1. Bazę i pokrywę drukuj płaskim licem na stole. Korpus drukuj na płasko, tylną ścianą na stole. Podpory potrzebne są tylko pod stropem uskoku (od stołu), pod spodami łączników bazy i pokrywy (każda ma co najmniej 10 mm miejsca) oraz krótkie mostki nad kieszeniami nakrętek. Dwa prawe łączniki bazy (przy IR) są połączone w jeden blok — w szczelinie 1,1 mm nie zmieściłaby się podpora.
+2. Wsuń silnik od dołu w wycięcie U ściany (uszy od strony sprzęgła). Włóż 2 × M3 × 8 od strony sprzęgła, nakrętki wsuń od dołu między korpus a uskoki i wstępnie dokręć w środku owali. Załóż sprzęgło do oporu na wałek, wsuń bazę do oporu na jaskółkę (sprzęgło nasuwa się na czop) i zablokuj śrubą M5 × 20 (nakrętka w kieszeni lewej szczęki). Sprawdź współosiowość, dokręć uszy (krótki wkrętak kątowy PH1 — między czołem prowadnicy a łbem jest ok. 24 mm) i sprawdź, czy śruby sprzęgła dociskają spłaszczenie wałka.
+3. Przed założeniem korpusu zamontuj IR, gniazdo DC i Arduino (3 × M3 × 10 od tyłu + kołek przy D8). Wsuń nakrętki M3 w kieszenie czterech górnych łączników (od środka korpusu) i czterech łączników pokrywy (w pionie). Wepnij proste przewody. Nasuń korpus od dołu i przykręć czterema M3 × 10 od góry płyty (łby w wybraniach).
+4. Na stole przykręć ULN i przetwornicę do przedniej pokrywy śrubami M3 × 12 od zewnątrz. Zacisk skieruj w lewo i okabluj go **przed zamknięciem**. Podłącz silnik i ULN, ułóż wiązkę poza słupkami; wsuń pokrywę od przodu i przykręć czterema M3 × 10 do nakrętek w łącznikach korpusu.
 5. Bez zasilania sprawdź pełny przesuw i przechył przy głowicy z pokrętłami; na szkicu od tylnej ściany do zacisku jest tylko 5,5 mm, a od sprzęgła do góry zacisku 0,75 mm. Sprawdź też miejsce na kabel USB-C pod dnem i kadr używanego obiektywu.
 
 **Zasilanie:** wejście 9–24 V z gniazda panelowego do IN+ przetwornicy i VIN Arduino; masy wspólne. Wyjście 5 V przetwornicy zasila ULN i IR, **nie** pin 5V Arduino. Gniazdo DC na samym Arduino pozostaje nieużywane.
@@ -220,6 +222,8 @@ Sprawdzone: każda część to jedna poprawna bryła, złożenie bez kolizji z a
 
 ## Historia zmian
 
+- 2026-12-05 v9 — korpus drukowany na płasko (tylną ścianą na stole). Dwa prawe łączniki bazy (przy IR, Y 41 i 51,1) połączone w jeden blok: szczelina 1,1 mm nad przednim łącznikiem wymagałaby podpory, która się tam nie mieści. Złączane są łączniki na tej samej osi X ze szczeliną < `pad_merge_gap` (5 mm). Otwory i kieszenie nakrętek bez zmian, złożenie bez kolizji, nowy STL korpusu.
+- 2026-12-05 v9 — wszędzie nylonowe śruby krzyżowe z łbem soczewkowym (DIN 7985 / ISO 7045): pogłębienia stożkowe usunięte, w płycie bazy wybrania Ø6,6 × 2,7 na łby. Wkręty do PLA zastąpione nakrętkami M3 w kieszeniach łączników korpusu (baza: wsuwane od środka w X, pokrywa: w Z); prawy przedni łącznik bazy przeniesiony do Y 41, za łby śrub IR; łączniki pokrywy węższe (przy przetwornicy). Blokada Arca M5 × 20 zamiast M4 (otwór 5,5, kieszeń 8,3 × 4,5); v8 zachowuje M4. Złożenie bez kolizji (z atrapami łbów i nakrętek), nowe STL, podgląd `szkice/widok_sruby_v9.png`.
 - 2026-12-04 v9 — silnik wpuszczony w ścianę: korpus przechodzi przez wycięcie U otwarte w dół, uszy przykręcone od strony sprzęgła (M3 × 8, łby przy sprzęgle), nakrętki za ścianą blokowane uskokami. Płaszczyzna uszu w Y 27 (tuleja 1,5 + sprzęgło 24,5 + luz 1), wałek silnika w sprzęgle 8 mm (było 5,5), cały odcinek ponad tuleją. Sprzęgło zmierzone Ø18,5 × 24,5. Uskok obudowy przesunięty do Y 23,6 (1 mm do czoła silnika). Złożenie bez kolizji, nowe STL trzech części, podgląd `szkice/widok_silnika_v9.png`.
 - 2026-12-03 v9 — wdrożony wariant 4b. Wspólna geometria mocowania Arca i silnika z v8. Trzy szczelne STL; złożenie bez kolizji z modelowanymi prostymi wtykami, strefą przewodów przetwornicy i łbami śrub IR. Do przymiarki fizycznej.
 - 2026-11-29 — pierwsza wersja zespołu: baza Arca + ściana silnika, obudowa elektroniki, uchwyt IR. Złożenie bez kolizji (kontrola przecięć brył z atrapami).

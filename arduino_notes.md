@@ -96,6 +96,7 @@ Mocowanie ślinika jest więc za wysoko - nie osiowo względem wału nawet uwzgl
 
 - -  - 
 
+
 Mocowanie bazy napędu do arca swiss wyszło idealnie i możemy je utrwalić w planie aby można je było przenosić lub użyć w inny projekcie.
 
 Co do umiejscowiena elektroniki to mam ochotę spróbowac jeszcze innego wartiantu.
@@ -123,11 +124,46 @@ Samo mocowanie silnika pod względem osiowości wału silnika względem wału sl
 
 Nie musimy usuwac poprzednich modeli STL bo są wersjonowane po dacie.
 
-
-
-
-
 Drobna uwaga to taka, że wyprowadzenia przewodów przetwornicy napięcia są od strony podwójnego mocowania i przydałoby się więcej miejsca bo przewody są przykręcane i może to być wiązka kilku przewodów.
+
+ - - -
+
+Ilustracja mojego pomysłu uświadomiła mi wyjątkową nieporęcznośc tego rozwiązania. A jeśli spróbowalibyśmy umieścić elektronikę pod silnikiem ale nie jak w pierwszym wariancie poziomo, ale jakoś pionowo w kształcie litery L gdzie krótszy odcinek to elemet wsówany w arca swiss i silnik a dłuższy odcinek litery L to elementy elektroniki?
+
+W poprzednim wariancie gdzie elektronika była na przedłużeniu za silnikiem wchodziła w pole widzenia obiektywu co dobrze widać na ilustracji wariantu 1, który wcześniej wybrałem.
+
+Wiec wyobrażam sobie to jako wariant 1, ale z elektroniką obróconą aby jak najmniej wchodzi w pole widzenia obiektywu.
+
+Spróbuejsz przygotować taki wariant?
+
+Opis ilustracji poproszę w całości w języku angielskim.
+
+  - - 
+
+Dupont 90° nie staty odpada bo mamy już przewody proste do nadajnika IR i do silnika. Możemy poszerzyć obudowę o tyle żeby dało się użyć prostych przewodów?
+
+ - - 
+
+
+Chciałbym inaczej zamontować silnik w wybranym przeze mnie wariancie 9.
+
+Sprzęgło ma 24,5 mm długości i 18,5mm średnicy. Wał silnika jest dość krótki i fajnie jeśli wchodziłoby całe do sprzęgła.
+
+Obecnie ściana montażowa silnika jest bardzo gruba i spora część wału nie jest dostępna.
+
+Uszy silnika są płąskie i stalowe więc nie uginają się. Może dałoby się wpuścić silnik w całości a pozostawić same uszy do przykręcenia? Mam na myśli też przykręcenie uszu silnika od drugiej strony ściany montażowej niż obecnie.
+
+Zastanawiałem się nad wykonaniem pogłębienia, ale to również zmiejszyłoby osadzenia sprzęgła na wale.
+
+Całą wystającą z obudowy część wału bowiem można wsunąć do sprzęgła i tak chciałbym zrobić.
+
+Wał silnika przy ujściu jest obudowany wystającym oierścieniem na wysokość 1,5mm od powierzchni i o średnicy 9mm.
+
+Jak wcisnać całkowicię wał silnika i wał prowadnicy to otrzymujemy 26 mm długości pomiędzy płasczyzną uszu silnika a płaszczyzną końca prowadnicy. Oczywiście trzeba zostawić jakiś 1mm aby sprzegło nie tarło o slider ani o obudowaę silnika.
+
+Mam prośbę, aby wszystkie skrypty pomocnicze i inne elementy jakie generujesz tworzyć je w tym projekcie a nie w katalogu domowym .copilot.
+Chodzi o to, aby projekt był bardziej przenośny bo na różnych kompurterach przeprowadzam kolejne etapy prac.
+
 
 
 
@@ -151,19 +187,6 @@ Drobna uwaga to taka, że wyprowadzenia przewodów przetwornicy napięcia są od
 
 
 matplotlib
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

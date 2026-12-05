@@ -32,6 +32,8 @@ import cadquery as cq
 
 # ============================================================================
 # Prowadnica Koolehaoda W-200 — wartości nominalne, ZMIERZ suwmiarką
+# Mocowanie Arca (rail_* … jaw_depth, wymiary szczęk i blokady w build_base)
+# sprawdzone wydrukiem v8 2026-12-03 — pasuje idealnie, nie zmieniać.
 # ============================================================================
 rail_width = 38.0                 # jaskółka i korpus
 rail_height = 14.0                # jaskółka 4,9 + korpus 9,1
@@ -60,18 +62,18 @@ tripod_clamp_height = 25.0
 # Aparat (tylko atrapy i kontrola IR) — szacunek ze zdjęć, ZMIERZ
 camera_clamp_y = (-200.0, -150.0)
 camera_clamp_width = 50.0
-camera_clamp_height = 24.0
+camera_clamp_height = 23.0        # spód aparatu nad jaskółką — zmierzone 2026-12-03
 camera_sensors = {                # czujnik pilota w gripie (X, Y, Z)
     "a6000": (45.0, -152.0, 66.0),
     "a7 II": (52.0, -142.0, 97.0),
 }
 
 # ============================================================================
-# Sprzęgło (kupne, elastyczne 5 × 4 mm, Ø19 × 25)
+# Sprzęgło (kupne, elastyczne 5 × 4 mm, Ø18,5 × 24,5 — zmierzone 2026-12-04)
 # ============================================================================
-coupler_diameter = 19.0
-coupler_length = 25.0
-coupler_space = 28.0              # od czoła prowadnicy do ściany silnika
+coupler_diameter = 18.5
+coupler_length = 24.5
+coupler_space = 28.0              # v8: od czoła prowadnicy do ściany silnika
 
 # ============================================================================
 # Silnik 28BYJ-48 (rysunek z test_silnika_28byj48/) — korpusem w dół
@@ -82,10 +84,13 @@ motor_shaft_offset = 8.0          # wałek przesunięty od osi korpusu, od stron
                                   # przeciwnej do puszki z przewodami
 motor_ear_spacing = 35.0
 motor_ear_radius = 3.5
-motor_boss_diameter = 9.0
-motor_boss_height = 1.5
+motor_ear_thickness = 1.0         # płaskie, stalowe, w płaszczyźnie czoła — ZMIERZ
+motor_boss_diameter = 9.0         # tuleja wokół wałka (zmierzone)
+motor_boss_height = 1.5           # nad czołem (zmierzone)
 motor_shaft_diameter = 5.0
-motor_shaft_length = 10.0         # od czoła korpusu
+motor_shaft_length = 10.0         # od czoła korpusu; cały poza tuleją wchodzi
+                                  # w sprzęgło (pomiar 2026-12-04: czoło ↔
+                                  # czoło prowadnicy 26 = tuleja + sprzęgło)
 motor_wirebox_width = 14.6
 motor_wirebox_reach = 17.5        # od osi korpusu
 
@@ -586,6 +591,20 @@ def build_base():
                                 ly - lug_length / 2, ly + lug_length / 2,
                                 0.0, t, 2.0))
 
+    base = add_arca_and_motor_mount(base)
+
+    for px, py in uln_holes:
+        base = base.union(cyl_z(px, py, -uln_post_height, 0.1, standoff_diameter))
+        base = base.cut(cyl_z(px, py, -uln_post_height - 1.0, t + 1.0,
+                              standoff_hole))
+        base = base.cut(countersink(px, py, t, (0, 0, -1)))
+    for lx, ly in lug_positions:
+        base = base.cut(cyl_z(lx, ly, -1.0, t + 1.0, lug_screw_hole))
+    return base
+
+
+def add_arca_mount(base):
+    """Sprawdzone w v8 szczęki, blokada i palce oporowe na zadanej płycie."""
     # Szczęki pod płytą, rowek Arca otwarty od tyłu (wsuwanie od przodu
     # prowadnicy), palce oporowe o czoło prowadnicy po bokach sprzęgła.
     # Bez zakładki w Z: zaokrąglenia r2 szczęk i płyty pokrywałyby się
@@ -608,30 +627,33 @@ def build_base():
                           -slot_half + 1.0, lock_screw_hole))
     nut_corner = lock_nut_flats / math.cos(math.radians(30))
     nut_x = (jaw_left_x - slot_half) / 2
-    base = base.cut(block(
+    return base.cut(block(
         nut_x - lock_nut_thickness / 2, nut_x + lock_nut_thickness / 2,
         lock_screw_y - lock_nut_flats / 2, lock_screw_y + lock_nut_flats / 2,
         -jaw_depth - 1.0, lock_screw_z + nut_corner / 2 + 0.2,
     ))
 
-    # Ściana silnika z dwoma wzmocnieniami po stronie silnika.
-    base = base.union(block(-motor_wall_half, motor_wall_half, wall_y0, wall_y1,
-                            motor_wall_bottom, 0.1))
+
+def add_gussets(base, y_from):
+    """Dwa trójkątne wzmocnienia ściany silnika od strony korpusu (Y > y_from)."""
     for sx in (-1, 1):
         x0 = motor_wall_half - gusset_thickness if sx > 0 else -motor_wall_half
         gusset = (
             cq.Workplane("YZ", origin=(x0, 0, 0))
-            .polyline([(wall_y1 - 0.1, 0.1), (wall_y1 + gusset_length, 0.1),
-                       (wall_y1 - 0.1, -gusset_depth)])
+            .polyline([(y_from - 0.1, 0.1), (y_from + gusset_length, 0.1),
+                       (y_from - 0.1, -gusset_depth)])
             .close()
             .extrude(gusset_thickness)
         )
         base = base.union(gusset)
+    return base
 
-    # Słupki ULN2003 pod pokrywą.
-    for px, py in uln_holes:
-        base = base.union(cyl_z(px, py, -uln_post_height, 0.1,
-                                standoff_diameter))
+
+def add_motor_wall_v8(base):
+    """Ściana silnika v8: korpus za ścianą, tuleja i wałek przez owal Ø10."""
+    base = base.union(block(-motor_wall_half, motor_wall_half, wall_y0, wall_y1,
+                            motor_wall_bottom, 0.1))
+    base = add_gussets(base, wall_y1)
 
     # Rowek nad sprzęgłem w spodzie płyty.
     base = base.cut(block(-coupler_relief_half, coupler_relief_half,
@@ -647,14 +669,12 @@ def build_base():
                                motor_ear_hole,
                                motor_ear_hole + 2 * motor_z_adjust))
 
-    # ULN2003: M3 stożkowe od góry płyty (pogłębienie przy stole wydruku).
-    for px, py in uln_holes:
-        base = base.cut(cyl_z(px, py, -uln_post_height - 1.0, t + 1.0,
-                              standoff_hole))
-        base = base.cut(countersink(px, py, t, (0, 0, -1)))
-    for lx, ly in lug_positions:
-        base = base.cut(cyl_z(lx, ly, -1.0, t + 1.0, lug_screw_hole))
     return base
+
+
+def add_arca_and_motor_mount(base):
+    """Mocowanie Arca i ściana silnika v8 (model odniesienia i widoki v8)."""
+    return add_motor_wall_v8(add_arca_mount(base))
 
 
 # ============================================================================
@@ -800,27 +820,29 @@ def dummy_screw():
     return cyl_y(screw_axis_x, screw_axis_z, 0.0, screw_stub, screw_diameter)
 
 
-def dummy_coupler():
-    y1 = wall_y0 - 0.5
+def dummy_coupler(y1=wall_y0 - 0.5):
     return cyl_y(screw_axis_x, screw_axis_z, y1 - coupler_length, y1,
                  coupler_diameter)
 
 
-def dummy_motor():
+def dummy_motor(face_y=wall_y1):
+    """Silnik czołem (płaszczyzną uszu) w face_y, korpus w +Y."""
     cx, cz = screw_axis_x, motor_body_z
-    body = cyl_y(cx, cz, wall_y1, motor_body_y1, motor_body_diameter)
+    body = cyl_y(cx, cz, face_y, face_y + motor_body_length, motor_body_diameter)
     ears = (
-        cq.Workplane("XZ", origin=(0, wall_y1 + 1.0, 0)).center(cx, cz)
+        cq.Workplane("XZ", origin=(0, face_y + motor_ear_thickness, 0))
+        .center(cx, cz)
         .slot2D(motor_ear_spacing + 2 * motor_ear_radius, 2 * motor_ear_radius)
-        .extrude(1.0)
+        .extrude(motor_ear_thickness)
     )
-    boss = cyl_y(cx, screw_axis_z, wall_y1 - motor_boss_height, wall_y1,
+    boss = cyl_y(cx, screw_axis_z, face_y - motor_boss_height, face_y,
                  motor_boss_diameter)
-    shaft = cyl_y(cx, screw_axis_z, wall_y1 - motor_shaft_length,
-                  wall_y1 - motor_boss_height, motor_shaft_diameter)
+    shaft = cyl_y(cx, screw_axis_z, face_y - motor_shaft_length,
+                  face_y - motor_boss_height, motor_shaft_diameter)
     zb = cz - motor_wirebox_reach
     wirebox = block(cx - motor_wirebox_width / 2, cx + motor_wirebox_width / 2,
-                    wall_y1 + 1.0, motor_body_y1 - 1.0, zb, cz)
+                    face_y + motor_ear_thickness, face_y + motor_body_length - 1.0,
+                    zb, cz)
     return body.union(ears).union(boss).union(shaft).union(wirebox)
 
 

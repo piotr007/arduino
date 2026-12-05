@@ -66,10 +66,15 @@ $PY lozko_silnika_28byj48/lozko_silnika_28byj48.py   # łoże silnika
 $PY lozko_silnika_28byj48/mocowanie_uln2003.py       # podstawka ULN2003
 $PY mocowanie_ir_5990/mocowanie_ir_5990.py           # uchwyt IR 45°
 $PY tester_arca/tester_arca.py                       # kupony pasowania Arca
-$PY naped_przedni/baza_napedu.py                     # v8: płyta-pokrywa na jaskółce, szczęki od dołu, ściana silnika, ULN2003
-$PY naped_przedni/obudowa_elektroniki.py             # v8: obudowa przed prowadnicą: Arduino, SBC-Buck02 na przedniej ścianie, gniazdo DC, IR na prawej ścianie
-$PY naped_przedni/zlozenie_podglad.py                # kolizje i kąty IR (ok. 2 min), bez STL
+$PY naped_przedni/baza_napedu.py                     # v9: krótka baza, mechanika Arca z v8, silnik wpuszczony w ścianę
+$PY naped_przedni/obudowa_elektroniki.py             # v9: korpus L na Arduino z wyjściem USB-C w dnie
+$PY naped_przedni/pokrywa_elektroniki.py             # v9: zdejmowana pokrywa z ULN2003 i SBC-Buck02
+$PY naped_przedni/zlozenie_podglad.py                # v9: trzy bryły, kolizje (w tym wtyki i wiązka), kąty IR; bez STL
 $PY naped_przedni/szkice/widoki_v8.py                # przekroje złożenia → szkice/widoki_v8.png
+$PY naped_przedni/szkice/widok_silnika_v9.py         # v9: przekroje mocowania silnika (wałek w sprzęgle, uszy) → szkice/widok_silnika_v9.png
 $PY naped_przedni/szkice/szkic_wariantow.py          # szkice wariantów układu → szkice/wariant1.png, wariant2.png
+$PY naped_przedni/szkice/szkic_wariantu3.py          # wariant 3 „siodło”, opisy EN → szkice/wariant3.png
+$PY naped_przedni/szkice/szkic_wariantu4.py          # wariant 4 „L”, opisy EN → szkice/wariant4.png
+$PY naped_przedni/szkice/szkic_wariantu4b.py         # wariant 4b „L”, proste wtyki Dupont, opisy EN → szkice/wariant4b.png
 # Kopia v7 (z uchwytem IR) w naped_przedni/archiwum_v7/.
 ```

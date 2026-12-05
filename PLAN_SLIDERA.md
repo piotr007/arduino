@@ -62,6 +62,100 @@ Modele CadQuery i ich założenia: [modele_konstrukcyjne](modele_konstrukcyjne/R
 - **Wymiary.** Domyślne; korekta po pomiarach i wydrukach próbnych. Lista ZMIERZ jest w README zespołu (najważniejsze: profil jaskółki, czop śruby, zacisk głowicy statywu, czujniki pilota).
 - **Otwarte.** Źródło zasilania w terenie (akumulator 12 V albo powerbank USB-C PD z kablem-wyzwalaczem 12 V) i miejsce na krańcówki.
 
+**Sprawdzone mocowanie Arca — wzorzec do przeniesienia (wydruk v8 `baza_napedu_20261202_220745.stl`, przymiarka 2026-12-03: pasuje idealnie).** Te wartości kopiować bez zmian do kolejnych wersji i innych projektów na jaskółkę Arca 38 mm. Profil liczy `arca_slot_profile()`, szczęki buduje `build_base()` w `naped_model.py`.
+
+- **Jaskółka W-200:** szerokość 38, pionowy pas 1,9 pod górną płaszczyzną, niżej skos 45° na 3 mm w głąb (do ±16), razem 4,9; korpus 9,1 (profil 38 × 14).
+- **Szczęki od dołu:** warga obejmuje 2,0 mm skosu (`lip_cover`), pionowe czoło wargi 0,5 (`lip_flat`), spód wargi min. 0,5 nad korpusem (`lip_body_gap`); luz łączny rowka 0,5 (`arca_fit`), pod wargą szczęki odsunięte od korpusu o 0,6 (`jaw_relief`); szczęki 9 mm w dół od Z 0, długość rowka 60.
+- **Płyta i szczęki:** płyta 5 mm leży na górnej płaszczyźnie jaskółki; prawa szczęka do X +24, lewa do X −30 (grubsza, na blokadę).
+- **Blokada:** M4 w lewej szczęce, Y −25 od czoła, Z −1 (dociska pionowy pas); otwór 4,4; kieszeń nakrętki 7,3 pod klucz × 3,5, otwarta od spodu szczęki.
+- **Ograniczniki:** palce oporowe o czoło prowadnicy, Y 0…3, |X| 11,5…22, 10 mm w dół.
+- **Druk:** płyta na stole (obrót 180° wokół Y), bez podpór.
+
+**Uwagi z przymiarki wydruku v8 (2026-12-03).** Uwzględnić w każdej kolejnej wersji:
+
+- Współosiowość wałka silnika i śruby prowadnicy — bardzo dobra.
+- **Sprzęgło 25 mm:** 4-milimetrowa ściana silnika skraca wałek. Wałek (10 mm od czoła korpusu) kończy się w Y 22, więc w sprzęgle (Y 2,5…27,5) jest tylko ok. **5,5 mm** wałka silnika (czop śruby ok. 9,5 mm). Powinno wystarczyć — użytkownik sprawdzi po zamontowaniu sprzęgła. Jeśli nie: pogłębienie Ø21 × 2 w ścianie od strony sprzęgła (+2 mm) i sprawdzenie, gdzie wypada śruba sprzęgła względem spłaszczenia wałka.
+- **ULN2003** wypadł tuż przy silniku (`uln_motor_gap` 2 mm) i trudno go przykręcić. Zostawiać min. 10 mm dostępu na narzędzie; płytki mocować do dna/półek, nie przy silniku.
+- **Przetwornica:** zacisk śrubowy jest od strony podwójnych otworów (`buck_holes` x 3,9). Przewody są przykręcane, może to być wiązka kilku przewodów, a w v8 przed zaciskiem jest tylko 1,5 mm. Rezerwować **min. 20–25 mm wolnej strefy przed zaciskiem**.
+- Spód aparatu (stopki) jest **23 mm** nad górą jaskółki (pomiar; model miał 24).
+- Starych STL nie usuwamy — mają datę w nazwie.
+
+**Wariant 3 „siodło” (propozycja 2026-12-03, do decyzji).** Szkic: [`szkice/wariant3.png`](modele_konstrukcyjne/naped_przedni/szkice/wariant3.png) (`szkic_wariantu3.py`, opisy po angielsku). Obiektyw patrzy w stronę napędu, więc wysięg 110 mm obudowy v8 przeszkadza. Elektronika idzie płasko na prowadnicę i po jej bokach — wszerz, nie w górę.
+
+- **Części:** (1) sprawdzony moduł Arca + ściana silnika bez zmian, płyta skrócona do Y +46 (koniec wzmocnień) i z zakładką 12 mm z tyłu (2 × M3); (2) „siodło”: mostek 5 mm na górze jaskółki za zaciskiem (Y −145…−60) i dwie otwarte kieszenie po bokach prowadnicy, dno Z −13; (3) dwie płaskie pokrywy 2,4 mm, góra Z +12.
+- **Wysokości:** nic nie wychodzi ponad +12 (spód aparatu +23, spód obiektywu Ø79 ok. +16,5 w osi prowadnicy). Nad kieszeniami zapas do obiektywu Ø79 ≥ 9,6 mm, nad mostkiem 11,5 mm. Dno kieszeni 6 mm nad zaciskiem głowicy (domyślne −19, ZMIERZ). Dolna krawędź kadru (ob. 30 mm, APS-C) w Y 51 ok. +14 — poza kadrem.
+- **Lewa kieszeń (X −79…−19,5, Y −145…−60):** Arduino płasko, długim bokiem wzdłuż Y, USB-C do przodu, listwa cyfrowa od strony prowadnicy. Płytka Z −8…−6,4, gniazdo DC Arduino do +4,6. **Wymaga wtyków Dupont kątowych 90°** (góra ok. +5,6); proste sięgają +20.
+- **Prawa kieszeń (X 24,5…62, Y −145…+1):** od tyłu przetwornica (zacisk do przodu), strefa przewodów 22,5 mm z gniazdem DC w zewnętrznej ścianie, ULN2003 (Y −73,5…−38,5, daleko od silnika), z przodu płytka IR. Przetwornica i ULN na półkach z oknami w dnie na końcówki THT. **ULN2003 z listwą kątową albo przylutowanymi przewodami** (prosto +10,6 > spód pokrywy +9,6) — ewentualnie lokalne podniesienie pokrywy do +14 nad ULN (nadal ≥ 10 mm pod obiektywem).
+- **IR:** płytka w zagłębieniu prawej pokrywy, pochylona 30°, D5 w X 47, Y −28, Z +12. Elewacja: a6000 23,5° (odchyłka 6,5°), a7 II 36,7° (6,7°); wiązka w X 45…52 obok obiektywu.
+- **Przewody:** taśma przez kanał w spodzie mostka (Y −92…−78); kabel silnika (JST XH) do przodu prawej kieszeni.
+- **Bilans:** wysięg przed prowadnicę ok. 51 mm (tylko silnik) zamiast 110; szerokość ok. 141 mm (a7 II 127); 4 części drukowane zamiast 2; asymetria masy. Wolna strefa przy blokadzie M4 (X < −30, Y −60…0) zostaje.
+- **Do zmierzenia przed CAD:** wysokość osi i średnice obiektywów, góra zacisku głowicy i pokrętło, wysokość ULN2003 z wtykami, długość nosidła aparatu (kieszenie kończą się w Y −145).
+- **Ocena (2026-12-03):** po obejrzeniu szkicu wariant uznany za nieporęczny — zamiast niego wariant 4 „L”.
+
+**Wariant 4 „L” (propozycja 2026-12-03, do decyzji).** Szkic: [`szkice/wariant4.png`](modele_konstrukcyjne/naped_przedni/szkice/wariant4.png) (`szkic_wariantu4.py`, opisy po angielsku). To wariant 1 / v8, ale elektronika jest obrócona do pionu pod silnikiem. Krótszy, poziomy odcinek „L” to zacisk Arca i silnik. Dłuższy, pionowy odcinek to obudowa z płytkami ustawionymi w poprzek prowadnicy (płaszczyzny X–Z), więc jak najmniej wchodzi w pole widzenia obiektywu.
+
+- **Części:**
+  1. Sprawdzony moduł Arca + ściana silnika, bez zmian. Płyta jest tylko skrócona do Y 58,5 i jest zarazem górą obudowy (4 × M3 od góry).
+  2. Obudowa:
+     - górna część Y 24…58,5, od płyty w dół;
+     - dolna tylna część od Y 10, ze stropem Z −26 pod sprzęgłem i ścianą silnika;
+     - dno Z −110,4, szerokość 71,8 (wnętrze ±33,5).
+  3. Zdejmowana przednia pokrywa 2,4 mm.
+
+  Śruby sprzęgła zostają dostępne z boku (Y 0…24).
+- **Warstwa 1 — tylna ściana (Y 12,4):**
+  - Arduino elementami do przodu, USB-C w dół przez otwór w dnie.
+  - Płytka Y 15,4…17, Z −105…−36,4, mocowana 4 × M3 przez tylną ścianę (łby wpuszczone, za ścianą jest zacisk głowicy).
+  - **Wymaga wtyków Dupont 90°** — sięgają do Y 29.
+- **Szczelina na przewody:** 6 mm (Y 29…35).
+- **Warstwa 2 — przednia pokrywa:** płytki Y 51…52,6, elementami do tyłu.
+  - ULN2003: X −2…33, Z −72…−40, 5,5 mm pod puszką przewodu silnika. **Wymaga listwy kątowej albo przylutowanych przewodów** — prosta listwa sięga Y 31 i koliduje z wtykami Arduino.
+  - Przetwornica: X −13…33, Z −106…−75, zacisk po lewej, a przed nim strefa przewodów 20,5 mm (X −33,5…−13).
+  - Wolne pole X −33,5…−2, Z −72…−40 (obok korpusu gniazda DC) na złączki i gwiazdę GND.
+  - Obie płytki przykręca się od zewnątrz pokrywy, na stole. Przetwornicę trzeba okablować przed zamknięciem obudowy. To rozwiązuje uwagę z przymiarki o ULN2003 przy silniku.
+- **Gniazdo DC:** w lewej ścianie, Y 44, Z −52.
+- **IR:** jak w v8, na zewnątrz prawej ściany (o 2 mm dalej), pochylenie 27°.
+  - D5: X 41, Y 29,3, Z −8,1.
+  - Elewacja: a6000 22,2° (odchyłka 4,8°), a7 II 31,5° (odchyłka 4,5°).
+- **Bilans:**
+  - Wysięg przed prowadnicę ok. 58,5 mm (v8 110, wariant 3 51).
+  - Nic nie wychodzi ponad płytę (+5). Przedni narożnik jest 7 mm pod dolną krawędzią kadru (ob. 30 mm, APS-C); narożnik v8 był w kadrze.
+  - Szerokość 72 (z IR ok. 78). Odcinki „L” są zbliżone: pionowy ok. 115, poziomy ok. 118. 3 części drukowane.
+- **Minusy:**
+  - Dno jest −110,4 pod górą jaskółki (v8 −63,6), więc oś obiektywu musi być ≥ ok. 166 mm nad stołem pod zestawem.
+  - Tylna ściana jest tylko 5,5 mm przed zaciskiem głowicy w skrajnym przednim położeniu.
+  - Przechył obiektywem w dół może być ograniczony.
+- **Demontaż:** zdjąć pokrywę, odkręcić 4 × M3 od góry płyty i wysunąć obudowę w dół.
+- **Do zmierzenia przed CAD:**
+  - głowica statywu z pokrętłami w skrajnym przednim położeniu (także przy przechyle w dół);
+  - wysokość ULN2003 z wtykami;
+  - wyjście kabla 28BYJ-48;
+  - wtyk USB-C (otwór w dnie).
+- **Decyzja:** zastąpiony wariantem 4b (wtyki 90° odpadają — poniżej).
+
+**Wariant 4b „L” z prostymi wtykami (wybrany 2026-12-03).** Szkic: [`szkice/wariant4b.png`](modele_konstrukcyjne/naped_przedni/szkice/wariant4b.png) (`szkic_wariantu4b.py`, opisy po angielsku). Wtyki Dupont 90° odpadają, bo przewody do IR i do ULN2003 są już zrobione z prostymi wtykami. Proste wtyki na Arduino sięgają Y 43,5 (22,5 + 4 na zgięcie), więc nie mieszczą się w szczelinie wariantu 4. Rozwiązanie: obudowa szersza o 8 mm (tylko w lewo), a płytki przesunięte względem siebie w poprzek prowadnicy, żeby wtyki Arduino przechodziły obok płytek przednich.
+
+- **Bez zmian względem wariantu 4:** moduł Arca, wysięg 58,5, dno Z −110,4, przedni narożnik 7 mm pod kadrem, prawa ściana (X 33,5 / 35,9), więc IR dokładnie jak w v8 (pochylenie 27°, odchyłka ok. 5°). 3 części drukowane.
+- **Obudowa:** X −43,9…35,9 (szerokość 79,8, z IR ok. 86). Płyta poszerzona w lewo tylko nad obudową (Y 24…58,5); część z zaciskiem Arca zostaje ±35,9.
+- **Warstwa 1 — Arduino przy prawej ścianie:** X −20,8…32,5.
+  - Listwa cyfrowa X 30: proste wtyki D3, D8…D11 (Z −72,5…−47,6) do Y 43,5 w wolnym pasie 6,8 mm obok płytek przednich.
+  - Listwa zasilania X −18,3: proste wtyki 5V/GND/VIN (Z −68,4…−58,3) nad przetwornicą (jej elementy od Y 35).
+  - Każdy potrzebny pin przyjmie prosty wtyk.
+- **Warstwa 2 — pokrywa, płytki przesunięte w lewo (X ≤ 26,7):**
+  - ULN2003 X −8,3…26,7 z prostą listwą (czoło Y 31, elementy Arduino do Y 25,5);
+  - przetwornica X −19,3…26,7, zacisk po lewej, strefa przewodów ok. 22 mm (X −41,5…−19,3) na wiązkę.
+- **Gniazdo DC:** lewa ściana, Y 44, Z −50.
+- **Alternatywa bez poszerzania:** szerokość 72, warstwy zwrócone elementami do siebie → pokrywa przy Y ok. 77; przedni narożnik tylko ok. 2 mm pod kadrem.
+- **Do zmierzenia:** jak w wariancie 4, plus długość wtyku Dupont (przyjęto 22,5 + 4) i wysokość ULN2003 z prostymi wtykami (przyjęto 20).
+- **Realizacja v9 (2026-12-03):** wybrany wariant 4b jest [modelem CadQuery](modele_konstrukcyjne/naped_przedni/naped_v9.py). Baza używa wspólnej ze sprawdzonym v8 geometrii szczęk, ograniczników, blokady M4 i ściany silnika. Korpus przykręcany od dołu (śruby od góry), osobna pokrywa z ULN i przetwornicą przykręcana od przodu. Na Arduino zastosowano trzy śruby + kołek przy D8 zamiast czwartej nakrętki. [Instrukcja montażu](modele_konstrukcyjne/naped_przedni/README.md), [trzy datowane STL v9](modele_konstrukcyjne/stl/). Przyjęto wymiary prostych wtyków ze szkicu bez czekania na pomiar; zamknięcie pokrywy, chwyt wałka w sprzęgle i prześwit przy głowicy sprawdzić na wydruku.
+- **Silnik wpuszczony w ścianę (decyzja 2026-12-04, v9).** Powód: gruba ściana zasłaniała część wałka, a w sprzęgle było tylko ok. 5,5 mm. Pogłębienie odrzucono, bo też skraca osadzenie sprzęgła. Pomiary: sprzęgło Ø18,5 × 24,5; tuleja wałka Ø9 × 1,5; przy wałkach wsuniętych do oporu płaszczyzna uszu jest 26 mm od czoła prowadnicy.
+  - Korpus przechodzi przez wycięcie U w ścianie, otwarte w dół (druk bez mostków, silnik wsuwany od dołu). Stalowe uszy przykręca się do ściany **od strony sprzęgła**.
+  - Płaszczyzna uszu w Y 27 = 1,5 + 24,5 + 1 mm luzu osiowego (przyjęto 0,5 + 0,5 łącznie — `coupler_play` w `naped_v9.py`). W sprzęgle jest 8 mm wałka silnika (cały odcinek ponad tuleją) i 11,5 mm czopu śruby.
+  - M3 × 8: łby przy sprzęgle, nakrętki za ścianą. Uskoki przy nogach ściany blokują obrót nakrętek (brak dostępu klucza między korpusem a żebrem); regulacja ±1,5 mm w Z pozostaje.
+  - Uskok korpusu obudowy przesunięty do Y 23,6 (1 mm do czoła silnika), luz sprzęgło ↔ zacisk głowicy 0,75 mm.
+  - Szczęki Arca bez zmian (`add_arca_mount`); ściana v8 zostaje w `naped_model.py` do odtworzenia v8. Podgląd: [`szkice/widok_silnika_v9.png`](modele_konstrukcyjne/naped_przedni/szkice/widok_silnika_v9.png). Nowe STL: `*_v9_20261204_1806*.stl`.
+  - Do sprawdzenia na wydruku: grubość uszu (przyjęto 1 mm), luz nakrętki przy uskoku (0,25 mm), dostęp kluczem do łbów po założeniu na prowadnicę.
+
 ## 3. Od obrotu do serii zdjęć
 
 | Etap | Co zrobić i po czym poznać, że można przejść dalej |

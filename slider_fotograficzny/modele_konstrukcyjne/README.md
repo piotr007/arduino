@@ -9,11 +9,11 @@ Elementy testowe do zbudowania slidera. Każdy element ma własny katalog i `REA
 | [mocowanie_ir_5990](mocowanie_ir_5990/README.md) | boczny uchwyt IR pod kątem 45° | `mocowanie_ir_5990_prawa_*.stl` |
 | [tester_arca](tester_arca/README.md) | 5 kuponów pasowania profilu Arca | `tester_arca_*.stl` |
 
-Wymiary w mm. Pliki STL trafiają do `stl/` z datą i godziną w nazwie, jak w `../cadquery_models`. Używamy środowiska CadQuery 2.8.0 z `../cadquery_models/.venv`.
+Wymiary w mm. Pliki STL trafiają do `stl/` z datą i godziną w nazwie, jak w `../../cadquery_models`. Używamy środowiska CadQuery 2.8.0 z `../../cadquery_models/.venv`.
 
 ```sh
 cd modele_konstrukcyjne
-PY=../../cadquery_models/.venv/bin/python
+PY=../../../cadquery_models/.venv/bin/python
 $PY lozko_silnika_28byj48/lozko_silnika_28byj48.py
 $PY lozko_silnika_28byj48/mocowanie_uln2003.py
 $PY mocowanie_ir_5990/mocowanie_ir_5990.py
@@ -31,5 +31,5 @@ W CQ-Editorze skrypty pokazują model przez `show_object`. Układ v9 jest w `nap
 
 - Model jest w orientacji druku: to, co leży na Z = 0, kładziesz na stole.
 - Korpus v9 drukuj na płasko, tylną ścianą na stole (podpory pod stropem uskoku i pod łącznikami śrub); pozostałe części zespołu drukuj płaskim licem na stole.
-- Luz pasowania z poprzednich projektów (PLA, `../cadquery_models/printer_fit_calibration.md`): 0,2 mm łącznie dla przesuwnej pokrywki. Dla profilu Arca luz dobierze tester.
+- Luz pasowania z poprzednich projektów (PLA, `../../cadquery_models/printer_fit_calibration.md`): 0,2 mm łącznie dla przesuwnej pokrywki. Dla profilu Arca luz dobierze tester.
 - Wymiary z niepewnych źródeł są oznaczone w README jako **zmierz**.

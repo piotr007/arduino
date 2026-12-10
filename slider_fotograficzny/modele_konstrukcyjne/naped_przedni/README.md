@@ -44,7 +44,7 @@ Wymiary obudowy i położenia płytek v9 zmieniaj w `naped_v9.py`. Po zmianie ur
 
 ```sh
 cd modele_konstrukcyjne
-PY=../../cadquery_models/.venv/bin/python
+PY=../../../cadquery_models/.venv/bin/python
 $PY naped_przedni/baza_napedu.py
 $PY naped_przedni/obudowa_elektroniki.py
 $PY naped_przedni/pokrywa_elektroniki.py

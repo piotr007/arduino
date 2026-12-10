@@ -33,7 +33,7 @@ Parametry zmieniaj tylko w `naped_model.py`. Skrypty części importują go i pr
 
 ```sh
 cd modele_konstrukcyjne
-PY=../../cadquery_models/.venv/bin/python
+PY=../../../cadquery_models/.venv/bin/python
 $PY naped_przedni/baza_napedu.py
 $PY naped_przedni/obudowa_elektroniki.py
 $PY naped_przedni/uchwyt_ir_przedni.py

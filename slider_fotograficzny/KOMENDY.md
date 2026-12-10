@@ -59,9 +59,9 @@ node tests/test_panels.js
 ## Modele 3D (CadQuery → STL)
 
 ```sh
-# Generowanie STL do modele_konstrukcyjne/stl/ (środowisko z ../cadquery_models).
+# Generowanie STL do modele_konstrukcyjne/stl/ (środowisko z ../../cadquery_models).
 cd modele_konstrukcyjne
-PY=../../cadquery_models/.venv/bin/python
+PY=../../../cadquery_models/.venv/bin/python
 $PY lozko_silnika_28byj48/lozko_silnika_28byj48.py   # łoże silnika
 $PY lozko_silnika_28byj48/mocowanie_uln2003.py       # podstawka ULN2003
 $PY mocowanie_ir_5990/mocowanie_ir_5990.py           # uchwyt IR 45°

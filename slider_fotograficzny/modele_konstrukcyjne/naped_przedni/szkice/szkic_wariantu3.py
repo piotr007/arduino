@@ -9,7 +9,7 @@ Układ jak w modelu: Y wzdłuż prowadnicy (Y = 0 czoło, obiektyw patrzy w +Y),
 X + w prawo zza aparatu, Z = 0 górna płaszczyzna jaskółki.
 
 Uruchom z `modele_konstrukcyjne/`:
-    ../../cadquery_models/.venv/bin/python naped_przedni/szkice/szkic_wariantu3.py
+    ../../../cadquery_models/.venv/bin/python naped_przedni/szkice/szkic_wariantu3.py
 """
 import math
 import sys

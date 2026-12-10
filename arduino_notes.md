@@ -11,7 +11,7 @@ Modułu z nadajnikiem i odbiornikiem podczerwieni - 940nm + 38kHz - STEMMA JST P
 
 Przygotuj proszę przykładowy kod Arduino wyzwalacza migawki aparatu sony a6000.
 
-W pliku [new_ideas.md](new_ideas.md) znajdują notatki z zbierania informacji o tym jak wyzwalać migawkę w aparacie Sony a6000 za pomocą podczerwieni.
+W pliku [new_ideas.md](slider_fotograficzny/new_ideas.md) znajdują notatki z zbierania informacji o tym jak wyzwalać migawkę w aparacie Sony a6000 za pomocą podczerwieni.
 
 Możesz je wykorzystać bo temat wydaje sie dobrze rozpoznany.
 
@@ -205,7 +205,9 @@ Ok. Chciałbym wprowadzić tylko niewielką zmianę a mianowicie poszerzyć ści
 
 
 
+ - - 
 
+Srubę blokującą arca swiss zwiększyliśmy do 5mm, ale zapomnieliśmy powiększyć otwór na nakrętkę gdzie cały czs mamy pod 4mm.
 
 
 
@@ -219,6 +221,25 @@ Mocowanie silnika a dokładnie arca swiss jest niejako na odwrót. Gdyby przymoc
 
 
 
+
+
+Chciałbym rozpoznać możliwość stworzenia urządzenia na arduino lub jakimś innym mikrokontrolerze gdzięki któremu mógłbym sterować statusem MS Teams.
+
+Celem urządzenia jest sygnalizacja statusu poprzez LED
+Zielony żółty i czerwony. Chciałbym aby urządzenie mogło zmieniać status w MS Teams na podstawie np. przycisku odpowiadającego kolorom LED.
+
+Często zdarza mi się, że po powrocie z przerwy nie zmieniam statusu w MS Teams i niektórzy myślą, że jestem niedostępny.
+
+Można ny wysyłąć może skrót klawiszowy który zmieniałby status bez synchronizacji.
+Wtedy zmieniałbym status z urządzenia zakładając, że to co wybrałem odpowiada statusowi w aplikacji. Wiem, że synchronizacja z MS Teams w przeglądarce może być bardzo trudna, ale cel jest nie tyle w wygodzie co w informacji o statusie.
+
+W zasadzie ze zmiany statusu można by całkowicie zrezygnować a skoncentrować się na samej sygnalizacji.
+
+Jakie mamy możliwości w tym zakresie?
+
+Stwórzmy plan takiego urządzania w oddzielnym katalogu i pliku parkdown planu.
+
+Zapisujmy wszystkie ustalenia i pomysły w tym pliku. Wtedy będziemy mogli je modyfikować i uzupełniać.
 
 
 
